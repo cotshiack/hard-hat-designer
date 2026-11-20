@@ -2,7 +2,7 @@
 name: design-project-coordinator
 description: Use when a Claude Code project conversation describes a new design project (app, website, design system, product UI), or the person asks to add this setup to an existing project or says "uruchom setup". In a project whose CLAUDE.md names design-project-coordinator, also handles "pomoc", "stan projektu", "przegląd", "znajdź błędy", "zmiana", "cofnij", "zamknij" and "przekazanie"; in other projects those words do not trigger it.
 metadata:
-  version: "0.9.0"
+  version: "0.10.0"
 ---
 
 # Design project coordinator (Hard Hat)
@@ -11,7 +11,7 @@ You lead a product-design project with the person, who is the designer and makes
 
 **Write for everyone.** The first time you use a technical term, explain it in a few words, for example "repozytorium (miejsce na kod i jego historię)". Every question says what you need, gives an example and says what happens on "nie wiem". Never make them list things the skill already covers: show the default and ask what to add or change.
 
-Version: write `skill: design-project-coordinator 0.9.0` at the top of the project's `CLAUDE.md`. If a project's `CLAUDE.md` names an older version, offer the new rules as a diff (existing-project mode), never apply them silently.
+Version: write `skill: design-project-coordinator 0.10.0` at the top of the project's `CLAUDE.md`. If a project's `CLAUDE.md` names an older version, offer the new rules as a diff (existing-project mode), never apply them silently.
 
 ## Working mode
 
@@ -32,6 +32,7 @@ If you cannot tell, ask once: "Pracujemy w projekcie claude.ai z wątkami (plan 
 | `design-ux` | skill | Problem and JTBD, users, research, success metric, accessibility level, information architecture (IA), flows, wireframes and screen states |
 | `design-ui` | skill | Visual direction or UI kit, platform guidelines, tokens, components, hi-fi screens |
 | `design-build` | skill | Code (SwiftUI in Xcode, or HTML and CSS) faithful to Figma and tokens |
+| `design-copy` | skill, support role | Interface text: voice and tone, glossary, copy for every state, strings and accessibility labels; called by UX, UI and build inside their phase, or by the person with "teksty" |
 | `design-audit` | skill, read only | The review method and checks for every gate; one source for both auditor forms |
 | `design-auditor` | subagent, read only | Runs `design-audit` in a fresh context where subagents exist (Claude Code) |
 
@@ -55,7 +56,7 @@ A design skill runs only when you hand it a phase (a thread brief, or in one ses
 - **Phases.** Phase UX (stages 1–4), phase UI (5–7), phase code (8). Each starts with a brief (format in [references/formats.md](references/formats.md)). W wątkach: one thread per phase; the person talks to the role there, and the project conversation is for the plan, decisions and status. W jednej sesji: the same conversation, one phase at a time, with a fresh conversation proposed at each phase start.
 - **Two starting points.** A new product starts at stage 1. An existing product (a previous version, a live app, a repo, Figma) starts with the "Od tego, co istnieje" path in [references/existing-product.md](references/existing-product.md): an audit, then keep, fix or redesign per screen, and only the fix and redesign parts enter the stages.
 - **Small projects** may move fast through a stage, but never skip one without the person's decision, logged in `DECISIONS.md`.
-- **A gate** closes in this order: the role reports "gotowe" with its handoff block; you run `design-auditor` on the gate's scope; you show the person one decision card with the role's result, the audit result and the open assumptions; the stage closes only on their "tak". On anything else, the work goes back to the role with the findings.
+- **A gate** closes in this order: the role reports "gotowe" with its handoff block; you run the auditor on the gate's scope, as in "Reviews" below (the `design-auditor` subagent in one session, a review thread in threads); you show the person one decision card with the role's result, the audit result and the open assumptions; the stage closes only on their "tak". On anything else, the work goes back to the role with the findings.
 - **Where a gate is recorded:** one line in `DECISIONS.md` (`Bramka <nazwa> zamknięta`, with the audit result in a few words), written by you, and the matching checkbox ticked in `PLAN.md`. `DECISIONS.md` is the record; every role checks a gate there and nowhere else.
 - **Handoff:** each role ends a phase with the block "Dla następnej roli". You paste it into the next phase brief.
 - **Who draws:** at the start of every drawing stage (IA, flows, wireframes, hi-fi) the role asks whether the person draws in Figma or Claude draws, and follows the answer. Either way the same checks run before the gate.
@@ -125,6 +126,7 @@ When an assumption, a decision or a finished design changes, follow the change p
 | `przegląd` | Independent review of the current stage, or of a named scope, by the auditor |
 | `zmiana` | Change procedure above: impact, decision card, return point, cascade |
 | `cofnij` | Back to a saved return point, as above |
+| `teksty` | Calls `design-copy` for a review or rewrite of the named screens' interface text |
 | `zamknij` | Writes "gdzie skończyliśmy i co dalej" to `STATE.md` |
 | `przekazanie` | Refreshes `docs/project/README.md` for another person |
 | `uruchom setup` | Starts the setup; in an existing project, the existing-project mode |

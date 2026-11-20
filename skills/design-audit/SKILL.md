@@ -2,7 +2,7 @@
 name: design-audit
 description: Use in a Hard Hat design project (CLAUDE.md names design-project-coordinator) when a review brief says "Użyj skilla design-audit", or the design-auditor subagent starts: an independent, read-only review of a gate or a named scope, with measured checks.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Design audit (Hard Hat)
@@ -27,14 +27,14 @@ Measured checks come first and carry numbers. Judged checks come after and say w
 
 **Gate UX** (IA, flows, wireframes)
 - Measured: every screen row in `PLAN.md` has a frame for each required state (frame names `<Ekran> / <stan>`); every flow step maps to a screen; every failure point has an error state.
-- Judged: Nielsen's 10 heuristics; every JTBD reachable in the IA; names match the IA and the glossary if there is one.
+- Judged: Nielsen's 10 heuristics; every JTBD reachable in the IA; names match the IA and the glossary in `BRIEF.md` ("Słownik i ton"); every state has real copy, not placeholders.
 
 **Gate "gotowe do kodu"** (tokens, components, hi-fi)
-- Measured: fills, strokes, spacing, radii and text styles bound to variables; instances from the library, not detached; all required states present; no placeholder copy; contrast of every text and icon pair computed against the level in `BRIEF.md`; touch targets from layer sizes (iOS at least 44×44 pt; WCAG 2.2 AA at least 24×24 px).
+- Measured: fills, strokes, spacing, radii and text styles bound to variables; instances from the library, not detached; all required states present; no placeholder copy; terms match the glossary; every icon-only control has an accessibility label; contrast of every text and icon pair computed against the level in `BRIEF.md`; touch targets from layer sizes (iOS at least 44×44 pt; WCAG 2.2 AA at least 24×24 px).
 - Judged: platform guidelines (iOS HIG or web); the anti-generic list and the human-made test in design-ui; fit with "Gust i kierunek wizualny".
 
 **Gate "zgodność z Figmą"** (code)
-- Measured: the build result reported by the build role (you do not build); no raw values outside the token files (search for hex colours `#[0-9a-fA-F]{3,8}` and numeric sizes outside token definitions); every screen and state in the table has code; the stack matches "Technologia i kit"; screenshots of each state compared with its frame where screenshots exist.
+- Measured: the build result reported by the build role (you do not build); no raw values outside the token files (search for hex colours `#[0-9a-fA-F]{3,8}` and numeric sizes outside token definitions); every screen and state in the table has code; every count string has all plural forms (Polish: one, few, many, other); no hard-coded user-facing text outside the string files; the stack matches "Technologia i kit"; screenshots of each state compared with its frame where screenshots exist.
 - Judged: behaviour and transitions match the flows; nothing beyond `PLAN.md` was added.
 
 **"istniejący produkt"** (the "od tego, co istnieje" path): the UX and "gotowe do kodu" checks applied to what exists, plus user feedback quoted with its source; end with a keep, fix or redesign proposal per screen, each with evidence.

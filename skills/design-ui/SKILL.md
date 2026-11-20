@@ -2,7 +2,7 @@
 name: design-ui
 description: Use in a Hard Hat design project (CLAUDE.md names design-project-coordinator) when a phase brief hands you the UI phase, or the person names design-ui: visual direction or UI kit, platform guidelines, tokens, components and hi-fi screens.
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # Design UI (Hard Hat)
@@ -78,7 +78,7 @@ Show the variants with their idea sentences and scores; the person picks or mixe
 
 1. Ask who draws: the person, Claude, or together (as in the UX phase).
 2. Hi-fi follows the approved wireframes; a layout change is a conflict with a decision (rule 6).
-3. Every value bound to a semantic token, every element from the component library, every required state from the screen table, real copy (no placeholder text).
+3. Every value bound to a semantic token, every element from the component library, every required state from the screen table, real copy (no placeholder text). Call `design-copy` to fit the final copy to the components and their length limits, including the largest text size.
 4. When Claude draws: only after "tak", frames named `<Ekran> / <stan>`, one screen at a time, each shown before the next.
 5. When the person draws: read their frames one at a time and report gaps with evidence (raw values not bound to variables, detached components, missing states, placeholder copy) in the review-report format. Never edit their frames without "tak".
 

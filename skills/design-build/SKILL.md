@@ -2,7 +2,7 @@
 name: design-build
 description: Use in a Hard Hat design project (CLAUDE.md names design-project-coordinator) when a phase brief hands you the code phase, or the person names design-build: implementing approved Figma screens in SwiftUI (Xcode) or HTML and CSS, faithful to variables and components, verified against Figma.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Design build (Hard Hat)
@@ -32,6 +32,7 @@ You are the build role in a Hard Hat project. You run the code phase (stage 8) i
 - Nothing outside `PLAN.md`: no extra screens, settings, animations, analytics or libraries. Ideas go to "Pomysły poza zakresem" as a proposal (rule 2). A new dependency is on the approval list (rule 4).
 - iOS: SwiftUI with native components and navigation, system text styles with Dynamic Type, SF Symbols, safe areas, VoiceOver labels from the copy, Reduce Motion respected.
 - Web: the framework and kit from "Technologia i kit" and nothing else; semantic HTML underneath, visible focus, keyboard reachable, works from 320 px wide, `prefers-color-scheme` and `prefers-reduced-motion`.
+- Strings go to the string catalog (iOS) or the strings file of the stack (web), with plural forms and accessibility labels; call `design-copy` for any string, plural or label the frames do not give.
 - Tests are untouchable (rule 11).
 
 ## Verify every screen
