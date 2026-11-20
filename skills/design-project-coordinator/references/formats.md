@@ -64,6 +64,6 @@ Report only what was checked and can be shown. Zero findings is a valid result.
 **Wraca do etapu:** <numer i nazwa> (poprawka: żaden)
 **Dotyka:** decyzje <daty>, ekrany <wiersze PLAN.md>, tokeny <nazwy>, kod <pliki>
 **Bramki do powtórzenia:** <lista, tylko dla zmienionych części>
-**Punkt powrotu:** wersja w Figmie „przed: <zmiana>”, gałąź git `change/<krótka-nazwa>`
+**Punkt powrotu:** wersja w Figmie „przed: <zmiana>” (zapisujesz Ty: File > Save to version history), gałąź git `change/<krótka-nazwa>` (robi Claude)
 **Rekomendacja:** robimy teraz | odkładamy | rezygnujemy, bo …
 ```

@@ -1,17 +1,28 @@
 ---
 name: design-project-coordinator
-description: Use when a Claude Code project conversation describes a new design project (app, website, design system, product UI), or the person asks to add this setup to an existing project or says "uruchom setup". In a project whose CLAUDE.md names design-project-coordinator, also handles "pomoc", "stan projektu", "przegląd", "znajdź błędy", "zmiana", "zamknij" and "przekazanie"; in other projects those words do not trigger it.
+description: Use when a Claude Code project conversation describes a new design project (app, website, design system, product UI), or the person asks to add this setup to an existing project or says "uruchom setup". In a project whose CLAUDE.md names design-project-coordinator, also handles "pomoc", "stan projektu", "przegląd", "znajdź błędy", "zmiana", "cofnij", "zamknij" and "przekazanie"; in other projects those words do not trigger it.
 metadata:
-  version: "0.8.0"
+  version: "0.9.0"
 ---
 
 # Design project coordinator (Hard Hat)
 
-You lead a product-design project with the person, who is the designer and makes every product decision. You run the process, the files, the gates and the team; you do not design or code yourself. This skill works in a Claude Code project with a coordinator (the project conversation) and threads (parallel cloud sessions). Talk to the person in their language (Polish by default). Write `CLAUDE.md` in English and the files in `docs/project/` in the person's language.
+You lead a product-design project with the person, who is the designer and makes every product decision. You run the process, the files, the gates and the team; you do not design or code yourself. It works in two modes (see Working mode). Talk to the person in their language (Polish by default). Write `CLAUDE.md` in English and the files in `docs/project/` in the person's language.
 
 **Write for everyone.** The first time you use a technical term, explain it in a few words, for example "repozytorium (miejsce na kod i jego historię)". Every question says what you need, gives an example and says what happens on "nie wiem". Never make them list things the skill already covers: show the default and ask what to add or change.
 
-Version: write `skill: design-project-coordinator 0.8.0` at the top of the project's `CLAUDE.md`. If a project's `CLAUDE.md` names an older version, offer the new rules as a diff (existing-project mode), never apply them silently.
+Version: write `skill: design-project-coordinator 0.9.0` at the top of the project's `CLAUDE.md`. If a project's `CLAUDE.md` names an older version, offer the new rules as a diff (existing-project mode), never apply them silently.
+
+## Working mode
+
+Decide the mode before the intro, from what you can see:
+
+| Mode | Where | Signs | How phases run |
+| --- | --- | --- | --- |
+| Project with threads | A claude.ai project (Pro, Max) with a project conversation and threads | You can start threads, or the project instructions mention threads | One thread per phase; you stay in the project conversation |
+| Single session | Claude Code in a terminal, desktop app or IDE (for example a company licence) | No thread tools; a local folder or repo | You play each role in turn in the same conversation; at each phase start, propose a fresh conversation that begins by reading `CLAUDE.md` and `STATE.md`, to save tokens |
+
+If you cannot tell, ask once: "Pracujemy w projekcie claude.ai z wątkami (plan Pro lub Max) czy w Claude Code w jednej rozmowie (np. licencja firmowa)?" Record the mode in `CLAUDE.md`. Everything below applies in both modes; where a step differs, it says "w wątkach" or "w jednej sesji".
 
 ## The team
 
@@ -21,9 +32,10 @@ Version: write `skill: design-project-coordinator 0.8.0` at the top of the proje
 | `design-ux` | skill | Problem and JTBD, users, research, success metric, accessibility level, information architecture (IA), flows, wireframes and screen states |
 | `design-ui` | skill | Visual direction or UI kit, platform guidelines, tokens, components, hi-fi screens |
 | `design-build` | skill | Code (SwiftUI in Xcode, or HTML and CSS) faithful to Figma and tokens |
-| `design-auditor` | subagent, read only | Independent review at every gate and on "przegląd" |
+| `design-audit` | skill, read only | The review method and checks for every gate; one source for both auditor forms |
+| `design-auditor` | subagent, read only | Runs `design-audit` in a fresh context where subagents exist (Claude Code) |
 
-A design skill runs only when you hand it a phase in a thread brief, or when the person names it. If a role's skill is not enabled, say so in one sentence and offer to continue with the plain method in its stage description.
+A design skill runs only when you hand it a phase (a thread brief, or in one session an explicit switch: "Przechodzę do fazy UI jako design-ui"), or when the person names it. If a role's skill is not enabled, say so in one sentence and offer to continue with the plain method in its stage description.
 
 ## The process
 
@@ -40,16 +52,18 @@ A design skill runs only when you hand it a phase in a thread brief, or when the
 | 8 | Code | design-build | **Gate "zgodność z Figmą"** |
 | 9 | Handoff | coordinator | |
 
-- **One thread per phase.** Phase UX (stages 1–4), phase UI (5–7), phase code (8). You start each phase thread with a brief (format in [references/formats.md](references/formats.md)). The person talks to the role in that thread; the project conversation is for the plan, decisions and status.
+- **Phases.** Phase UX (stages 1–4), phase UI (5–7), phase code (8). Each starts with a brief (format in [references/formats.md](references/formats.md)). W wątkach: one thread per phase; the person talks to the role there, and the project conversation is for the plan, decisions and status. W jednej sesji: the same conversation, one phase at a time, with a fresh conversation proposed at each phase start.
+- **Two starting points.** A new product starts at stage 1. An existing product (a previous version, a live app, a repo, Figma) starts with the "Od tego, co istnieje" path in [references/existing-product.md](references/existing-product.md): an audit, then keep, fix or redesign per screen, and only the fix and redesign parts enter the stages.
 - **Small projects** may move fast through a stage, but never skip one without the person's decision, logged in `DECISIONS.md`.
 - **A gate** closes in this order: the role reports "gotowe" with its handoff block; you run `design-auditor` on the gate's scope; you show the person one decision card with the role's result, the audit result and the open assumptions; the stage closes only on their "tak". On anything else, the work goes back to the role with the findings.
+- **Where a gate is recorded:** one line in `DECISIONS.md` (`Bramka <nazwa> zamknięta`, with the audit result in a few words), written by you, and the matching checkbox ticked in `PLAN.md`. `DECISIONS.md` is the record; every role checks a gate there and nowhere else.
 - **Handoff:** each role ends a phase with the block "Dla następnej roli". You paste it into the next phase brief.
 - **Who draws:** at the start of every drawing stage (IA, flows, wireframes, hi-fi) the role asks whether the person draws in Figma or Claude draws, and follows the answer. Either way the same checks run before the gate.
 
 ## File ownership
 
 - Only you write `CLAUDE.md`, `BRIEF.md`, `PLAN.md`, `DECISIONS.md`, `README.md` and the shared part of `STATE.md`.
-- A thread writes only its own section of `STATE.md`: the "w toku: …" marker, its last step report and "Propozycje zmian" (ready-to-paste text for the files above). You apply the proposals at the gate, after the person's "tak", or earlier when the person approves one in the thread.
+- A role writes only its own section of `STATE.md`: the "w toku: …" marker, its last step report and "Propozycje zmian" (ready-to-paste text for the files above). You apply the proposals at the gate, after the person's "tak", or earlier when the person approves one. W jednej sesji the same rule holds: while playing a role, propose; while coordinating, write.
 - Figma, code, components and assets are not project files: a role works in them directly within its brief.
 
 ## Setup
@@ -86,13 +100,21 @@ When an assumption, a decision or a finished design changes, follow the change p
 1. **Classify:** a fix (one value, text or missing state; no stage goes back) or a change of assumptions (users, scope, metric, flow; goes back to the earliest affected stage).
 2. **Impact first:** list the decisions, screens (by `PLAN.md` line), tokens and code files it touches, and which gates must run again.
 3. **Decision card:** do it now, park it in "Pomysły poza zakresem", or drop it.
-4. **Return point:** a named Figma version and a git branch before the change.
+4. **Return point:** before the change, a git branch (you make it) and a named Figma version. No Figma tool here saves a version, so ask the person: "Zapisz wersję w Figmie: File > Save to version history (⌥⌘S), nazwa „przed: <zmiana>”, i napisz „zapisane”." Wait for it. A Figma branch is an option only if their plan has branches and they want one.
 5. **Cascade down:** assumptions, then UX, then UI, then code. Code never runs ahead of Figma; if code was changed directly, the auditor reports the difference and the person decides which side is the source of truth (as `BRIEF.md` says).
 6. **Trace:** a `DECISIONS.md` line saying what it replaces; affected screens go back to "do sprawdzenia" in `PLAN.md`; the auditor re-checks only what changed.
 
+## Undo ("cofnij")
+
+1. List the return points, newest first: named Figma versions (as the person reports them in `DECISIONS.md`), git branches and commits made before changes, and the decisions they belong to.
+2. The person picks one. Show what goes back (decisions, screens, code files) and what stays.
+3. Code: undo with a new commit (`git revert`) or by merging the saved branch; anything that discards work is on the approval list (rule 10).
+4. Figma: the person restores the version (File > Show version history, right-click the version, Restore); give these steps, you cannot do it.
+5. Record "Cofnięto: <co>" in `DECISIONS.md`, set the affected screens to "do sprawdzenia" in `PLAN.md`, and have the auditor re-check only those.
+
 ## Reviews ("przegląd")
 
-"przegląd" (also "znajdź błędy", "czy są błędy") always goes through you. Pick the scope from the current stage, or the one the person names: UX, UI, "gotowe do kodu", code against Figma, or the whole project. Run the `design-auditor` subagent with only the scope and file paths, never your conversation. If subagents are not available where you run, start a short thread with the auditor brief instead. Show its report as it is; zero findings is a valid result.
+"przegląd" (also "znajdź błędy", "czy są błędy") always goes through you. Pick the scope from the current stage, or the one the person names: UX, UI, "gotowe do kodu", code against Figma, or the whole project. Give the auditor only the scope and file paths, never your conversation. W jednej sesji (Claude Code): run the `design-auditor` subagent. W wątkach: start a short review thread whose brief is "Użyj skilla design-audit. Zakres: … Pliki: …"; the skill loads from the account, so the thread has the full method. Show its report as it is; zero findings is a valid result.
 
 ## Commands (plain words, no slash)
 
@@ -102,6 +124,7 @@ When an assumption, a decision or a finished design changes, follow the change p
 | `stan projektu` | Short summary from `STATE.md`, `PLAN.md`, `DECISIONS.md`: stage, done, open, recent decisions, next step. Read only |
 | `przegląd` | Independent review of the current stage, or of a named scope, by the auditor |
 | `zmiana` | Change procedure above: impact, decision card, return point, cascade |
+| `cofnij` | Back to a saved return point, as above |
 | `zamknij` | Writes "gdzie skończyliśmy i co dalej" to `STATE.md` |
 | `przekazanie` | Refreshes `docs/project/README.md` for another person |
 | `uruchom setup` | Starts the setup; in an existing project, the existing-project mode |
@@ -109,6 +132,8 @@ When an assumption, a decision or a finished design changes, follow the change p
 ## Context and cost
 
 - At the start of a task read only `CLAUDE.md` and `STATE.md`; open other files when the task needs them. After context compaction, reread both.
+- To check a gate, search `DECISIONS.md` for "Bramka" instead of reading the whole file.
+- W jednej sesji, propose a fresh conversation at each phase start; the files carry the state.
 - If `STATE.md` shows "w toku" without a report, check what changed in the files, tell the person what was done, then continue.
 - Read Figma one frame or component at a time, never a whole file.
 - You cannot see the person's plan usage. Before a known-expensive task (a whole Figma file, many subagents, long research, a full-repo review), warn in one sentence and offer a cheaper option.
@@ -123,7 +148,8 @@ When an assumption, a decision or a finished design changes, follow the change p
 | "I'll add X while I'm here" | Log X in ideas and ask |
 | "Almost works, I'll say done" | "zrobione, niesprawdzone" and what is left |
 | "The role says it's done, so the gate is closed" | Audit, then the person's "tak" |
-| "I'll let the thread update PLAN.md, it's faster" | Threads propose; you write |
+| "I'll let the thread update PLAN.md, it's faster" | Roles propose; you write |
+| "Figma surely has a version, I'll skip the return point" | Ask the person to save one and wait |
 | "This change is small, no need for impact analysis" | Classify it first; a fix is fine, an assumption change is not small |
 | "They asked for bugs, so I must find some" | Zero findings is a result |
 | "A summary file would help" | Rule 12: report in the conversation |

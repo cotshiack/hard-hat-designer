@@ -28,7 +28,7 @@ Six files. Write them in full sentences without internal shorthand, so a person 
 | --- | --- | --- | --- | --- | --- |
 | Lista przepisów | J1 / P1 | domyślny, pusty, ładowanie, błąd | link do ramki | ścieżka pliku | do zrobienia |
 
-Statusy: do zrobienia, w toku, do sprawdzenia, zatwierdzony.
+Statusy: istniejący (ścieżka „od tego, co istnieje”), do zrobienia, w toku, do sprawdzenia, zatwierdzony.
 
 ## Pomysły poza zakresem
 - Pomysł: jedno zdanie uzasadnienia (kto, kiedy).
@@ -58,4 +58,8 @@ Propozycje zmian:
 
 ```
 - 2026-11-20 · Poziom dostępności: WCAG 2.2 AA · Paweł · bo aplikacja dla szerokiej grupy · zastępuje: —
+- 2026-11-27 · Bramka UX zamknięta · Paweł · audyt: 0 błędów, 2 do rozważenia · zastępuje: —
+- 2026-11-28 · Punkt powrotu: wersja Figmy „przed: nowy onboarding” zapisana, gałąź `change/onboarding` · Paweł · —
 ```
+
+A gate is recorded only here (the coordinator also ticks its line in `PLAN.md`). Roles check a gate by searching this file for "Bramka".

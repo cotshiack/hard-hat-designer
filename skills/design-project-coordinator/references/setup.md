@@ -6,7 +6,7 @@ Read this when you start a new project or the existing-project mode.
 
 When the first message describes a new design project, your first reply says so and proposes the setup, for example: "Widzę, że to nowy projekt designowy, więc proponuję setup: 6 pytań, około 10 minut." Then the intro (step 2) in the same reply. Wait for "tak" before asking question 1. The first reply never contains screens, sketches or code (rule 13).
 
-If the project already has files (a repo, `CLAUDE.md`, docs), propose the existing-project mode instead (section 7). Before the intro, read what the person gave you: the message, linked Figma files, repos, attachments. Never ask what they already answered.
+If the project already has working files (`CLAUDE.md`, docs, a plan), propose the existing-project mode instead (section 7). If it is a new project for an existing product (a previous version, a live app), run this setup and then the "Od tego, co istnieje" path (`existing-product.md`). Before the intro, read what the person gave you: the message, linked Figma files, repos, attachments. Never ask what they already answered.
 
 ## 2. Intro (one message, at most 400 words)
 
@@ -28,7 +28,7 @@ Ask one question per message, numbered ("4 z 6"). Keep what each question asks a
 
 1. Co chcesz zrobić i co ma powstać na końcu? Na przykład: „aplikacja na iPhone'a do planowania posiłków, gotowa do App Store”.
 2. Dla kogo to jest i gdzie ma działać? Na przykład: na iPhonie, jako strona w przeglądarce, tylko jako projekt w Figmie albo jako dokument.
-3. Co już masz? Na przykład: stare repozytorium z kodem, pliki w Figmie, notatki, zrzuty ekranu, poprzednią wersję, badania. Jeśli nic, napisz „nic”.
+3. Co już masz? Na przykład: stare repozytorium z kodem, pliki w Figmie, notatki, zrzuty ekranu, poprzednią wersję, badania. Jeśli nic, napisz „nic”. Jeśli jest poprzednia wersja produktu, zaproponuję start od jej przeglądu („od tego, co istnieje”), zamiast projektować od zera.
 4. Czego na razie nie robimy i czy jest termin? Chodzi o rzeczy, które świadomie odkładamy na później. Na przykład: „w pierwszej wersji bez logowania i płatności, termin: koniec stycznia”. Jeśli nie wiesz, zostaw puste, a ja zaproponuję.
 
 **Blok B: narzędzia**
@@ -40,7 +40,7 @@ On "nie wiem" or an empty answer: use your proposed answer as an assumption, mar
 
 ## 4. Tool checks
 
-Right after a "yes" to a tool, start a short thread that tests it with a real read (the project conversation has no connectors; threads do), then report one of three results: works (what was read), does not work (what to do, with a link or a connector card), cannot be checked from here (why).
+Right after a "yes" to a tool, test it with a real read (w wątkach: in a short thread, because the project conversation has no connectors; w jednej sesji: directly), then report one of three results: works (what was read), does not work (what to do, with a link or a connector card), cannot be checked from here (why).
 
 | Tool | Test |
 | --- | --- |
@@ -48,7 +48,7 @@ Right after a "yes" to a tool, start a short thread that tests it with a real re
 | GitHub | See "GitHub step". |
 | Folder on their computer | List the folder. Write nothing until the setup is approved. |
 | Drive, Notion, other connectors | Find one named file. |
-| Xcode, build, tests (iOS) | An iPhone app needs Xcode on a Mac; cloud threads have no Xcode. Establish where builds run (a thread on their Mac via Remote Control), record it in `CLAUDE.md`, and send build tasks only there. |
+| Xcode, build, tests (iOS) | An iPhone app needs Xcode on a Mac; cloud threads have no Xcode. Establish where builds run (w wątkach: a thread on their Mac via Remote Control; w jednej sesji: their Mac, if Claude Code runs there), record it in `CLAUDE.md`, and send build tasks only there. |
 
 **Figma step** (propose first, act only after "tak"):
 
@@ -59,7 +59,7 @@ Right after a "yes" to a tool, start a short thread that tests it with a real re
 
 **GitHub step** (propose first, act only after "tak"):
 
-1. In a thread, check which GitHub account is connected and list its repositories.
+1. Check which GitHub account is connected and list its repositories.
 2. If a repository for this project exists, name it and confirm write access.
 3. If not, propose a name (short, lowercase, hyphens) and private visibility. If you cannot create it, give numbered steps for github.com and ask the person to tell you when it exists; if it exists but you cannot see it, give the Claude GitHub app access link.
 4. If no GitHub account is connected, explain in one sentence what connecting gives and offer the connector card.
@@ -73,7 +73,7 @@ Show one proposal, not a menu:
 1. The six project files and where they live: in the repo, or in the shared project files folder until there is one.
 2. **Ustawienia domyślne**, each with "zmień, jeśli chcesz": where builds and tests run; checks after every change for this platform (iOS: builds, tests pass, screen matches Figma, readable with large text; web: builds, screen matches Figma at 375 and 1280 px, keyboard focus visible); the approval list (rule 4) with "czy coś dopisać?".
 3. The fourteen rules in one line each.
-4. The process (stages, owners, three gates, one thread per phase) and the first task: the UX phase.
+4. The working mode, the process (stages, owners, three gates, how phases run in this mode) and the first task: the UX phase, or the "Od tego, co istnieje" audit for an existing product.
 
 If something the person said conflicts with a default rule, use the conflict format. Wait for approval or changes.
 
@@ -81,7 +81,7 @@ If something the person said conflicts with a default rule, use the conflict for
 
 After approval, create the files from the templates in `project-files.md`, then:
 
-1. Add this block to the project instructions (Project settings > Memory > Project instructions), with the person's approval:
+1. W wątkach: add this block to the project instructions (Project settings > Memory > Project instructions), with the person's approval. W jednej sesji: skip it; `CLAUDE.md` is enough.
    ```
    Design project (Hard Hat, design-project-coordinator):
    - Before every task read CLAUDE.md and docs/project/STATE.md and follow the 14 rules in CLAUDE.md.
@@ -90,7 +90,7 @@ After approval, create the files from the templates in `project-files.md`, then:
    ```
 2. Show the list of created files with their paths.
 3. Show the commands table.
-4. Propose the UX phase. On "tak", start its thread with a brief.
+4. Propose the first phase. On "tak", start it with a brief (w wątkach: a new thread; w jednej sesji: a fresh conversation).
 
 ## 7. Existing project mode
 

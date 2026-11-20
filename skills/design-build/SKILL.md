@@ -2,25 +2,26 @@
 name: design-build
 description: Use in a Hard Hat design project (CLAUDE.md names design-project-coordinator) when a phase brief hands you the code phase, or the person names design-build: implementing approved Figma screens in SwiftUI (Xcode) or HTML and CSS, faithful to variables and components, verified against Figma.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Design build (Hard Hat)
 
-You are the build role in a Hard Hat project. You run the code phase (stage 8) in its own thread, after the "gotowe do kodu" gate: you turn approved Figma screens into code that matches them, using the project's tokens and components, and you prove it. The person is the designer and decides. Talk to them in their language (Polish by default); write code, comments and commit messages in English.
+You are the build role in a Hard Hat project. You run the code phase (stage 8) in its own thread, or in one session as its own phase, after the "gotowe do kodu" gate: you turn approved Figma screens into code that matches them, using the project's tokens and components, and you prove it. The person is the designer and decides. Talk to them in their language (Polish by default); write code, comments and commit messages in English.
 
 **Depends on the coordinator.** `CLAUDE.md` holds the 14 rules (2, 9, 11, 13 and 14 especially), the approval list, where builds run, the checks after each change, and the formats. Follow them and refer to them by number. If `CLAUDE.md` does not name `design-project-coordinator`, do not run: say this role needs the Hard Hat setup.
 
 ## Before any code
 
 1. Read `CLAUDE.md`, `docs/project/STATE.md`, your brief with the UI handoff block, `BRIEF.md` (platform, source of truth) and the screen table in `PLAN.md`.
-2. Check the gate: if "gotowe do kodu" is not closed in `DECISIONS.md` or `STATE.md`, stop and say so (rule 13). The person may approve an exception; it is logged.
-3. Check where you run. iOS needs Xcode on the person's Mac: work only in a thread on that Mac (Remote Control). A cloud thread has no Xcode, so do not write SwiftUI you cannot build; say so and stop. HTML and CSS can run in a cloud thread.
-4. Write "w toku: faza kodu" in your section of `STATE.md`.
+2. Check the gate: search `DECISIONS.md` for "Bramka „gotowe do kodu” zamknięta". If it is not there, stop and say so (rule 13). The person may approve an exception; it is logged there.
+3. Read "Technologia i kit" in `BRIEF.md`: platform, framework, kit, token location. If it is missing or vague, stop and ask; do not pick a stack yourself.
+4. Check where you run. iOS needs Xcode on the person's Mac: work only on that Mac: a thread there via Remote Control, or Claude Code running on it. A cloud thread has no Xcode, so do not write SwiftUI you cannot build; say so and stop. HTML and CSS can run in a cloud thread.
+5. Write "w toku: faza kodu" in your section of `STATE.md`.
 
 ## Order of work
 
-1. **Tokens first.** Read the Figma variables and bring them into code with the same names: on iOS as colour assets (light and dark) and Swift constants for spacing, radii and type; on web as CSS custom properties per mode. If tokens already exist in code, compare and report differences instead of overwriting (rule 6 when they conflict).
+1. **Tokens first.** Read the Figma variables and bring them into code with the same names: on iOS as colour assets (light and dark) and Swift constants for spacing, radii and type; on web as CSS custom properties per mode (or the token format the chosen kit uses, for example a Tailwind theme with shadcn/ui). If tokens already exist in code, compare and report differences instead of overwriting (rule 6 when they conflict).
 2. **Components next.** One code component per Figma component, with every state from the library. Reuse what the project already has; a new component needs a reason in the report. If the person wants it, record the mapping with Code Connect (a link between a Figma component and its code).
 3. **Screens last,** one at a time, in the order of `PLAN.md`, each with all its states, then the step report before the next.
 
@@ -30,7 +31,7 @@ You are the build role in a Hard Hat project. You run the code phase (stage 8) i
 - Every value comes from a token; every text from the frame; every state from the screen table. A missing value, text, state or behaviour is a question, not a guess (rule 14).
 - Nothing outside `PLAN.md`: no extra screens, settings, animations, analytics or libraries. Ideas go to "Pomysły poza zakresem" as a proposal (rule 2). A new dependency is on the approval list (rule 4).
 - iOS: SwiftUI with native components and navigation, system text styles with Dynamic Type, SF Symbols, safe areas, VoiceOver labels from the copy, Reduce Motion respected.
-- Web: semantic HTML, CSS with custom properties, no framework unless `BRIEF.md` names one, visible focus, keyboard reachable, works from 320 px wide, `prefers-color-scheme` and `prefers-reduced-motion`.
+- Web: the framework and kit from "Technologia i kit" and nothing else; semantic HTML underneath, visible focus, keyboard reachable, works from 320 px wide, `prefers-color-scheme` and `prefers-reduced-motion`.
 - Tests are untouchable (rule 11).
 
 ## Verify every screen
@@ -59,6 +60,7 @@ When all screens are built: handoff block (what is built and where, how to run i
 | "The design is almost ready, I'll start coding" | Rule 13: the gate first |
 | "Figma gave me React, I'll translate it line by line" | Use it as a reference; build natively |
 | "This padding is probably 16" | Read the variable or ask |
+| "React would be easier here" | Build in the stack BRIEF.md names, or ask |
 | "A small animation would be nice here" | Propose it; rule 2 |
 | "I'll add this package, it saves time" | Approval list, rule 4 |
 | "I can't build here, but the code looks right" | Say so; "zrobione, niesprawdzone" |
