@@ -1,6 +1,6 @@
 ---
 name: design-build
-description: Use in a Hard Hat design project (CLAUDE.md names design-project-coordinator) when a phase brief hands you the code phase, or the person names design-build: implementing approved Figma screens in SwiftUI (Xcode) or HTML and CSS, faithful to variables and components, verified against Figma.
+description: Hard Hat design project, code phase: build approved Figma screens in SwiftUI or HTML/CSS from tokens and components, verified against Figma. Use when briefed or named.
 metadata:
   version: "0.3.0"
 ---

@@ -1,6 +1,6 @@
 ---
 name: design-project-coordinator
-description: Use when a Claude Code project conversation describes a new design project (app, website, design system, product UI), or the person asks to add this setup to an existing project or says "uruchom setup". In a project whose CLAUDE.md names design-project-coordinator, also handles "pomoc", "stan projektu", "przegląd", "znajdź błędy", "zmiana", "cofnij", "zamknij" and "przekazanie"; in other projects those words do not trigger it.
+description: Use when a new design project (app, site, design system) starts or on "uruchom setup". In a Hard Hat project: pomoc, stan projektu, przegląd, zmiana, cofnij, teksty, zamknij, przekazanie.
 metadata:
   version: "0.10.0"
 ---

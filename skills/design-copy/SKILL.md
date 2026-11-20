@@ -1,6 +1,6 @@
 ---
 name: design-copy
-description: Use in a Hard Hat design project (CLAUDE.md names design-project-coordinator) when a role or the person asks for interface text: voice and tone, glossary, button labels, error and empty-state messages, permission prompts, notifications, accessibility labels or strings for code; or the person says "teksty".
+description: Hard Hat design project: interface text (voice, glossary, state copy, errors, permissions, strings, plurals, accessibility labels). Use when a role asks or on "teksty".
 metadata:
   version: "0.1.0"
 ---

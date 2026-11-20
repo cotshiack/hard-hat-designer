@@ -1,6 +1,6 @@
 ---
 name: design-ui
-description: Use in a Hard Hat design project (CLAUDE.md names design-project-coordinator) when a phase brief hands you the UI phase, or the person names design-ui: visual direction or UI kit, platform guidelines, tokens, components and hi-fi screens.
+description: Hard Hat design project, UI phase: visual direction or UI kit, technology, tokens, components and hi-fi screens, non-generic. Use when a phase brief hands it over or named.
 metadata:
   version: "0.4.0"
 ---

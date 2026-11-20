@@ -1,6 +1,6 @@
 ---
 name: design-ux
-description: Use in a Hard Hat design project (CLAUDE.md names design-project-coordinator) when a phase brief hands you the UX phase, or the person names design-ux: problem and JTBD, users, research, success metric, accessibility level, information architecture, flows, wireframes and screen states.
+description: Hard Hat design project, UX phase: problem, JTBD, users, metric, accessibility, IA, flows, wireframes and states. Use when a phase brief hands it over or design-ux is named.
 metadata:
   version: "0.4.0"
 ---

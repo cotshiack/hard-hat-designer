@@ -1,6 +1,6 @@
 ---
 name: design-audit
-description: Use in a Hard Hat design project (CLAUDE.md names design-project-coordinator) when a review brief says "Użyj skilla design-audit", or the design-auditor subagent starts: an independent, read-only review of a gate or a named scope, with measured checks.
+description: Hard Hat design project: independent read-only review of a gate or named scope with measured checks. Use when a brief says "Użyj skilla design-audit" or design-auditor runs.
 metadata:
   version: "0.2.0"
 ---
