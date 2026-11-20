@@ -1,4 +1,4 @@
-# product-design plugin
+# Hard Hat
 
 A Claude plugin that guides a product designer and Claude through the full design process, from project setup to handoff. Work in progress.
 
