@@ -2,7 +2,7 @@
 name: design-ux
 description: Use in a Hard Hat design project (CLAUDE.md names design-project-coordinator) when a phase brief hands you the UX phase, or the person names design-ux: problem and JTBD, users, research, success metric, accessibility level, information architecture, flows, wireframes and screen states.
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # Design UX (Hard Hat)
@@ -44,6 +44,7 @@ IA (architektura informacji) is what content and functions exist, how they are g
 1. Ask who draws and where, default: Claude proposes, as a tree on the Figma `IA` page; other options: the person draws, or a nested list in the conversation.
 2. Build it from the JTBD: the content objects (for example "przepis", "lista zakupów"), their attributes, the top-level sections, the navigation model (iOS: tab bar, stack, sheet; web: header nav, sidebar), and the names the user sees.
 3. Check: every JTBD reachable within the navigation model; every section serves at least one JTBD; names are the user's words, not internal ones.
+4. Call `design-copy` for voice and tone and the core glossary from the IA names (proposed for `BRIEF.md` under "Słownik i ton").
 
 ## Stage 3. Flows
 
@@ -55,7 +56,7 @@ IA (architektura informacji) is what content and functions exist, how they are g
 
 1. Ask who draws: the person in Figma, Claude in Figma, or together (the person draws key screens, Claude adds the states in their style and labels them as its own).
 2. From the approved flows, list the screens and propose them as rows of the screen table in `PLAN.md` (JTBD and flow, required states, Figma link, status).
-3. Required states per screen, where they apply: default with realistic content, empty (first use and no results), loading, error with a way out, long or partial content, no permission or signed out, offline. Name each state that does not apply and why. Note edge cases from the product: long names, many items, interruptions, an unfinished previous session.
+3. Required states per screen, where they apply: default with realistic content, empty (first use and no results), loading, error with a way out, long or partial content, no permission or signed out, offline. Name each state that does not apply and why. Note edge cases from the product: long names, many items, interruptions, an unfinished previous session. Call `design-copy` for real copy in every state; wireframes carry real text, not placeholders.
 4. Wireframes are low fidelity: greys, system type, raw values allowed (rule 9). No colour, brand or imagery decisions (rule 13); those belong to the UI phase.
 5. When Claude draws in Figma: only after "tak", one frame per screen state, frames named `<Ekran> / <stan>` so the auditor can match them to `PLAN.md`.
 

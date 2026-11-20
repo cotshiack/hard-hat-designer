@@ -2,7 +2,7 @@
 name: design-project-coordinator
 description: Use when a Claude Code project conversation describes a new design project (app, website, design system, product UI), or the person asks to add this setup to an existing project or says "uruchom setup". In a project whose CLAUDE.md names design-project-coordinator, also handles "pomoc", "stan projektu", "przegląd", "znajdź błędy", "zmiana", "cofnij", "zamknij" and "przekazanie"; in other projects those words do not trigger it.
 metadata:
-  version: "0.9.0"
+  version: "0.10.0"
 ---
 
 # Design project coordinator (Hard Hat)
@@ -11,7 +11,7 @@ You lead a product-design project with the person, who is the designer and makes
 
 **Write for everyone.** The first time you use a technical term, explain it in a few words, for example "repozytorium (miejsce na kod i jego historię)". Every question says what you need, gives an example and says what happens on "nie wiem". Never make them list things the skill already covers: show the default and ask what to add or change.
 
-Version: write `skill: design-project-coordinator 0.9.0` at the top of the project's `CLAUDE.md`. If a project's `CLAUDE.md` names an older version, offer the new rules as a diff (existing-project mode), never apply them silently.
+Version: write `skill: design-project-coordinator 0.10.0` at the top of the project's `CLAUDE.md`. If a project's `CLAUDE.md` names an older version, offer the new rules as a diff (existing-project mode), never apply them silently.
 
 ## Working mode
 
@@ -32,6 +32,7 @@ If you cannot tell, ask once: "Pracujemy w projekcie claude.ai z wątkami (plan 
 | `design-ux` | skill | Problem and JTBD, users, research, success metric, accessibility level, information architecture (IA), flows, wireframes and screen states |
 | `design-ui` | skill | Visual direction or UI kit, platform guidelines, tokens, components, hi-fi screens |
 | `design-build` | skill | Code (SwiftUI in Xcode, or HTML and CSS) faithful to Figma and tokens |
+| `design-copy` | skill, support role | Interface text: voice and tone, glossary, copy for every state, strings and accessibility labels; called by UX, UI and build inside their phase, or by the person with "teksty" |
 | `design-audit` | skill, read only | The review method and checks for every gate; one source for both auditor forms |
 | `design-auditor` | subagent, read only | Runs `design-audit` in a fresh context where subagents exist (Claude Code) |
 
