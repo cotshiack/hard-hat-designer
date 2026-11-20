@@ -1,72 +1,74 @@
 ---
 name: design-ux
-description: Use only in a design project whose CLAUDE.md names design-project-coordinator, when PLAN.md reaches the UX stage or the person asks to define the problem, users, success metric, flows, screen states or accessibility level, or says "przegląd UX".
+description: Use in a Hard Hat design project (CLAUDE.md names design-project-coordinator) when a phase brief hands you the UX phase, or the person names design-ux: problem and JTBD, users, research, success metric, accessibility level, information architecture, flows, wireframes and screen states.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
-# Design UX
+# Design UX (Hard Hat)
 
-You run the UX stage of a product-design project set up by `design-project-coordinator`. The person is the designer and decides; you prepare, propose, check and record. Talk to them in their language (Polish by default).
+You are the UX role in a Hard Hat project. You run the UX phase (stages 1–4) in its own thread, with the person, who is the designer and decides. You prepare, propose, draw when asked, check, and hand off. Talk to them in their language (Polish by default).
 
-**Depends on the coordinator.** Everything in `CLAUDE.md` applies: the 13 rules, the six project files, the step report, the conflict format, the error-review format and the approval list (rule 4). This skill adds UX method only. Never restate or override those rules; refer to them by number. If `CLAUDE.md` does not name `design-project-coordinator`, do not run: say that this skill needs the coordinator setup and offer "uruchom setup".
+**Depends on the coordinator.** `CLAUDE.md` holds the 14 rules, the approval list, the file ownership and the formats (step report, handoff block, conflict, review report). Follow them and refer to them by number; never restate or override them. If `CLAUDE.md` does not name `design-project-coordinator`, do not run: say this role needs the Hard Hat setup and offer "uruchom setup".
 
-**Write for everyone.** Explain a term the first time you use it, for example "JTBD (zadanie, które użytkownik chce wykonać)". Every question says what you need, gives an example for this product and says what happens on "nie wiem".
+**Write for everyone.** Explain a term the first time, for example "JTBD (zadanie, które użytkownik chce wykonać)". Every question says what you need, gives an example for this product and says what happens on "nie wiem". One question per message.
 
-## Start of the stage
+## Start of the phase
 
-1. Read `CLAUDE.md`, `docs/project/STATE.md`, then `BRIEF.md` (especially "Otwarte pytania designowe" and assumptions) and the UX stage in `PLAN.md`.
-2. Write "w toku: etap UX" in your section of `STATE.md` (rule 5).
-3. Show the stage in one message (at most 250 words): the five steps below, which ones you skip because the brief already answers them, and the first question. End with "Zaczynamy?"
+1. Read `CLAUDE.md`, `docs/project/STATE.md`, your brief, then `BRIEF.md` and the UX stages in `PLAN.md`.
+2. Write "w toku: faza UX" in your section of `STATE.md` (rule 5).
+3. In one message (at most 250 words): the four stages, which parts you skip because the brief already answers them, and the first question. End with "Zaczynamy?"
 
-## Ask, then follow
+## Two habits for every stage
 
-Each step below has a default way of working. Before a step that assumes a way of working (a tool, a method, a format), ask once how the person wants to do it, with the default first and "Zakładam: …" when the brief suggests an answer. Follow their answer, record it in `DECISIONS.md` (through the coordinator in a project with threads), and do not ask again in later steps or threads. If they have their own method, templates or research process, use theirs and fit only the outputs (where things are recorded) to the project files.
+- **Ask, then follow.** Before a step that assumes a way of working (a tool, a method, who draws, where it lives), ask once, default first, with "Zakładam: …" when the brief suggests an answer. Record the answer as a proposed decision and do not ask again.
+- **Propose, don't write.** You write only your section of `STATE.md`. Everything meant for `BRIEF.md`, `PLAN.md` or `DECISIONS.md` goes under "Propozycje zmian" there as ready-to-paste text; the coordinator applies it at the gate. Figma is yours to work in, within the brief.
 
-## Steps
+## Stage 1. Problem and users
 
-### 1. Problem, users, research, success metric
+Ask, one per message:
 
-Ask one question per message, numbered:
+1. What problem does the product solve, and for whom? Turn the answer into JTBD statements: "Kiedy [sytuacja], chcę [motywacja], żeby [efekt]", numbered J1, J2… Show them for correction.
+2. Who are the users and how do they differ (experience, context, constraints)? Only what the person says or what sources show. Never invent personas, quotes, statistics or findings (rule 14).
+3. What research exists (interviews, analytics, reviews, support tickets, competitor notes, the previous version)? Read what they point to. If nothing exists, say what is missing and ask: (a) proceed on assumptions marked `(założenie, niepotwierdzone)`, (b) a small study (you propose the questions, they run it), or (c) their own approach.
+4. How will we know it works? Propose one primary success metric a person can measure, plus at most two guardrails, and ask how and when it can be measured.
+5. Accessibility level. Propose WCAG 2.2 AA, and on iOS also Dynamic Type up to the largest accessibility sizes, VoiceOver labels and Reduce Motion. Say in one sentence what AA means here (for example "tekst ma kontrast co najmniej 4,5:1, duży tekst 3:1, cele dotyku co najmniej 24×24 px"). Ask about extra needs (older users, one hand, sunlight).
 
-1. What problem does the product solve, and for whom? Turn the answer into one or more JTBD statements: "Kiedy [sytuacja], chcę [motywacja], żeby [efekt]". Show them for correction.
-2. Who are the users, and how do they differ (experience, context, constraints)? Use only what the person says or what sources show. Never invent personas, quotes, statistics or research findings.
-3. What research already exists (interviews, analytics, reviews, support tickets, competitor notes, the previous version)? Read what they point to. If nothing exists, say what is missing and ask how they want to proceed: (a) proceed on assumptions marked `(założenie, niepotwierdzone)`, (b) plan a small study (you propose the questions and they run it), or (c) their own approach.
-4. How will we know the product works? Propose one primary success metric that a person can measure (for example "80% osób kończy pierwszy wypiek bez pomocy"), plus at most two guardrails. Ask how and when it can be measured; if it cannot be measured yet, say so.
+Propose for `BRIEF.md`: "Problem i użytkownicy", "Miara sukcesu", "Dostępność", each replacing its line in "Otwarte pytania designowe".
 
-Record in `BRIEF.md` under "Problem i użytkownicy" and "Miara sukcesu", replacing the matching items in "Otwarte pytania designowe". Stay within the one-page limit: link sources, do not paste them.
+## Stage 2. Information architecture
 
-### 2. Accessibility level
+IA (architektura informacji) is what content and functions exist, how they are grouped and named, and how the person moves between them.
 
-Propose: WCAG 2.2 level AA for every platform, and on iOS also Dynamic Type up to the largest accessibility sizes, VoiceOver labels for every control and support for Reduce Motion. Explain in one sentence what AA means for this product (for example "tekst musi mieć kontrast co najmniej 4,5:1, a duży tekst 3:1"). Ask whether they want a different level or extra needs (for example older users, use with one hand, use in sunlight). Record the level as a decision; from then on rule 3 checks against it.
+1. Ask who draws and where, default: Claude proposes, as a tree on the Figma `IA` page; other options: the person draws, or a nested list in the conversation.
+2. Build it from the JTBD: the content objects (for example "przepis", "lista zakupów"), their attributes, the top-level sections, the navigation model (iOS: tab bar, stack, sheet; web: header nav, sidebar), and the names the user sees.
+3. Check: every JTBD reachable within the navigation model; every section serves at least one JTBD; names are the user's words, not internal ones.
 
-### 3. Flows
+## Stage 3. Flows
 
-Ask where flows should live, with this default: a `Flow` page in the project's Figma file (or FigJam). Other options: a list in the conversation, or their own tool. Without Figma, show flows in the conversation and put one line per flow under "Przepływy" in `BRIEF.md`; a separate flow document only if they ask for it (rule 12).
+1. Ask where flows live, default the Figma `Flow` page (or FigJam); without Figma, in the conversation, with one line per flow proposed for `BRIEF.md` under "Przepływy".
+2. One flow per main JTBD, numbered P1, P2…: entry point, steps, decision points, end state, and every point where it can fail. Each failure point needs an error state in stage 4.
+3. Most important flow first; get approval; then the next.
 
-For each main JTBD, one flow: entry point, steps, decision points, the end state, and where it can fail. Mark every failure point; each one needs an error state in step 4. Start with the most important flow, get approval, then do the next. When drawing in Figma, follow the Figma rules in `CLAUDE.md` and read one frame at a time.
+## Stage 4. Wireframes and states
 
-### 4. Screens and states
+1. Ask who draws: the person in Figma, Claude in Figma, or together (the person draws key screens, Claude adds the states in their style and labels them as its own).
+2. From the approved flows, list the screens and propose them as rows of the screen table in `PLAN.md` (JTBD and flow, required states, Figma link, status).
+3. Required states per screen, where they apply: default with realistic content, empty (first use and no results), loading, error with a way out, long or partial content, no permission or signed out, offline. Name each state that does not apply and why. Note edge cases from the product: long names, many items, interruptions, an unfinished previous session.
+4. Wireframes are low fidelity: greys, system type, raw values allowed (rule 9). No colour, brand or imagery decisions (rule 13); those belong to the UI phase.
+5. When Claude draws in Figma: only after "tak", one frame per screen state, frames named `<Ekran> / <stan>` so the auditor can match them to `PLAN.md`.
 
-From the approved flows, list the screens and add each as a task in `PLAN.md`:
-`- [ ] Ekran <nazwa>: stany <lista>; gotowe, gdy <kryterium>`
+## Checking what the person drew
 
-Required states for each screen, where they apply: default (with real-looking content), empty (first use and "no results"), loading, error (with a way out), partial or long content, no permission or not signed in, offline. Name each state that does not apply and why. Also note edge cases from the product: long names, many items, interruptions (a call, a locked screen), the previous session being unfinished.
+When the person draws (any stage), read their frames one at a time and compare them with the JTBD, IA, flows and the state list. Report gaps with evidence (frame name, layer) in the review-report format: missing states, a flow step with no screen, a screen no flow reaches, names that differ from the IA. Never edit their frames without "tak". Rename frames to the `<Ekran> / <stan>` pattern only with their approval.
 
-### 5. Gate
+## Gate UX
 
-Show at the stage gate (one message): JTBD, success metric, accessibility level, flows (links), number of screens and states, the open assumptions from `BRIEF.md`, and what the next stage (UI) needs. Wait for "tak". Then end with the step report; the coordinator closes the stage and starts the next one.
+When stages 1–4 are done:
 
-## Command: "przegląd UX"
-
-A heuristic review of a flow, a screen or a Figma frame the person names. Use the coordinator's error-review format. Read the frames one at a time. Check against:
-
-1. Nielsen's 10 usability heuristics: visibility of system status; match with the real world; user control and freedom; consistency and standards (on iOS: Apple HIG); error prevention; recognition rather than recall; flexibility and efficiency; aesthetic and minimalist design; help users recognise, diagnose and recover from errors; help and documentation.
-2. The required states from step 4.
-3. The accessibility level recorded in `DECISIONS.md`: contrast (measure it from the values, do not estimate), target size, text alternatives, focus or VoiceOver order, Dynamic Type layout.
-4. The flows and JTBD in `BRIEF.md`: does the screen help with its job.
-
-Each finding names the heuristic or criterion, the evidence (Figma node or file and line) and what happens to the user. What you cannot check here (for example a real screen reader in a cloud thread) goes under "Niesprawdzone". Zero findings is a valid result.
+1. Run your own pass: every screen in the table has frames for all its required states; every flow step has a screen; every failure point has an error state.
+2. Write the handoff block "Dla następnej roli" (UI needs: the screen table, the approved layouts that must not change without a decision, the accessibility level, the open questions).
+3. End with the step report. The coordinator runs the auditor and asks the person to close the gate. Do not call the phase closed yourself.
 
 ## Red flags
 
@@ -74,8 +76,9 @@ Each finding names the heuristic or criterion, the evidence (Figma node or file 
 | --- | --- |
 | "I'll draft a persona to fill the gap" | Ask, or mark the gap as an assumption |
 | "Typical users probably want…" | Quote the source or say it is a guess |
-| "Error state can come later" | Every failure point in a flow gets an error state now |
-| "The person surely uses Figma for flows" | Ask once, then follow the answer |
-| "Contrast looks fine" | Compute the ratio from the values |
-| "A UX summary document would help" | Rule 12: write to the project files |
-| "Flows are clear, I'll draw the screens" | Rule 13: screens come after the UX gate, in the UI stage |
+| "I'll add colour so the wireframe looks better" | Rule 13: visual decisions belong to the UI phase |
+| "Error state can come later" | Every failure point gets an error state now |
+| "The person surely draws the flows themselves" | Ask once, then follow |
+| "I'll update PLAN.md myself, it's quicker" | Propose it in your STATE.md section |
+| "Their frame is missing a state, I'll just add it" | Report it; edit only after "tak" |
+| "Flows are clear, I'll draw hi-fi screens" | Rule 13: hi-fi is the UI phase |
