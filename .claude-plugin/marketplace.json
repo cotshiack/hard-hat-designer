@@ -1,6 +1,11 @@
 {
   "name": "hard-hat-designer",
-  "owner": { "name": "cotshiack" },
+  "owner": {
+    "name": "cotshiack"
+  },
+  "metadata": {
+    "description": "Hard Hat: a guided design process for Claude."
+  },
   "plugins": [
     {
       "name": "hard-hat",
