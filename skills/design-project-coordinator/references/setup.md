@@ -84,7 +84,7 @@ After approval, create the files from the templates in `project-files.md`, then:
 1. W wątkach: add this block to the project instructions (Project settings > Memory > Project instructions), with the person's approval. W jednej sesji: skip it; `CLAUDE.md` is enough.
    ```
    Design project (Hard Hat, design-project-coordinator):
-   - Before every task read CLAUDE.md and docs/project/STATE.md and follow the 14 rules in CLAUDE.md.
+   - Before every task read CLAUDE.md and docs/project/STATE.md and follow the 15 rules in CLAUDE.md.
    - If the repo is not attached, these files are in the shared project files folder under docs/project/.
    - A thread writes only its own section of STATE.md and proposes changes to other files there.
    ```
