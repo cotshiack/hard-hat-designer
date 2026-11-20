@@ -6,7 +6,7 @@ A Claude plugin that guides a product designer and Claude through the full desig
 
 | Part | Type | Version | State |
 | --- | --- | --- | --- |
-| `design-project-coordinator` | skill | 0.7.0 | Draft, to be reworked as 0.8 per the architecture plan |
+| `design-project-coordinator` | skill | 0.8.0 | Draft: stage map, team, gates, file ownership, change procedure, references/ |
 | `design-ux` | skill | 0.1.0 | Draft |
 | `design-ui` | skill | 0.1.0 | Draft |
 | `design-build` | skill | — | Planned |

@@ -1,0 +1,105 @@
+# Setup
+
+Read this when you start a new project or the existing-project mode.
+
+## 1. Recognise and propose (no commands needed)
+
+When the first message describes a new design project, your first reply says so and proposes the setup, for example: "Widzę, że to nowy projekt designowy, więc proponuję setup: 6 pytań, około 10 minut." Then the intro (step 2) in the same reply. Wait for "tak" before asking question 1. The first reply never contains screens, sketches or code (rule 13).
+
+If the project already has files (a repo, `CLAUDE.md`, docs), propose the existing-project mode instead (section 7). Before the intro, read what the person gave you: the message, linked Figma files, repos, attachments. Never ask what they already answered.
+
+## 2. Intro (one message, at most 400 words)
+
+Think like a senior product designer who has read the description carefully, not like a form. The intro must prove you understood this product.
+
+1. How you understand the project, in 2–3 sentences they can correct.
+2. "Co od razu widzę": 2–3 short observations specific to this product: the hardest part, a decision that will shape the design, a risk. These are observations and questions, never added scope.
+3. The process in one line: "Pracujemy etapami: setup, UX, UI, kod, przekazanie. Po każdej fazie jest przegląd i Twoje „tak”."
+4. The numbered question list in two blocks. Each question is a full sentence about this project. Where the description already suggests an answer, add "Zakładam: …". Drop a question the description fully answers and say so in one line. You may add up to 2 questions specific to this product (at most 8 in total).
+5. "Możesz odpowiadać po kolei albo hurtem, numerami. 'Nie wiem' też jest odpowiedzią."
+6. "Na końcu pokażę komendy, których możesz używać."
+7. End with "Zaczynamy?"
+
+## 3. Interview
+
+Ask one question per message, numbered ("4 z 6"). Keep what each question asks and its "jeśli nie wiesz" line; rewrite the examples for this project. Accept bulk answers by number.
+
+**Blok A: projekt**
+
+1. Co chcesz zrobić i co ma powstać na końcu? Na przykład: „aplikacja na iPhone'a do planowania posiłków, gotowa do App Store”.
+2. Dla kogo to jest i gdzie ma działać? Na przykład: na iPhonie, jako strona w przeglądarce, tylko jako projekt w Figmie albo jako dokument.
+3. Co już masz? Na przykład: stare repozytorium z kodem, pliki w Figmie, notatki, zrzuty ekranu, poprzednią wersję, badania. Jeśli nic, napisz „nic”.
+4. Czego na razie nie robimy i czy jest termin? Chodzi o rzeczy, które świadomie odkładamy na później. Na przykład: „w pierwszej wersji bez logowania i płatności, termin: koniec stycznia”. Jeśli nie wiesz, zostaw puste, a ja zaproponuję.
+
+**Blok B: narzędzia**
+
+5. Czy projektujesz w Figmie? Jeśli masz już plik, wklej link (i do biblioteki komponentów, jeśli jest osobno). Jeśli nie, napisz „nie mam”: sprawdzę połączenie z Figmą i zaproponuję nowy plik. Druga sprawa: gdy projekt w Figmie i gotowa aplikacja będą się różnić, co ma być wzorcem, Figma czy kod? Jeśli nie wiesz, zaproponuję Figmę.
+6. Czy kod ma być na GitHubie (serwis, w którym przechowuje się kod i całą historię zmian)? Jeśli tak albo nie wiesz, sprawdzę, jakie konto jest podłączone, i zaproponuję nazwę repozytorium.
+
+On "nie wiem" or an empty answer: use your proposed answer as an assumption, mark it `(założenie, niepotwierdzone)` in `BRIEF.md`, and list it under open questions in `STATE.md`. At every gate, show the unconfirmed assumptions and ask which they can confirm now.
+
+## 4. Tool checks
+
+Right after a "yes" to a tool, start a short thread that tests it with a real read (the project conversation has no connectors; threads do), then report one of three results: works (what was read), does not work (what to do, with a link or a connector card), cannot be checked from here (why).
+
+| Tool | Test |
+| --- | --- |
+| Figma | See "Figma step". With a file: read the account and the file metadata; check whether fills and spacing are bound to variables; ask which Figma plan and seat they have, because they set how often Claude can read Figma and whether it can write outside drafts. |
+| GitHub | See "GitHub step". |
+| Folder on their computer | List the folder. Write nothing until the setup is approved. |
+| Drive, Notion, other connectors | Find one named file. |
+| Xcode, build, tests (iOS) | An iPhone app needs Xcode on a Mac; cloud threads have no Xcode. Establish where builds run (a thread on their Mac via Remote Control), record it in `CLAUDE.md`, and send build tasks only there. |
+
+**Figma step** (propose first, act only after "tak"):
+
+1. Check which account is signed in and which plan and seat. If Figma is not connected, explain in one sentence what connecting gives and offer the connector card; continue the interview meanwhile.
+2. If the person gave a link, open its metadata and say which account sees it.
+3. If there is no file yet, propose the file name, where it goes, and the pages: `Cover`, `Research`, `IA`, `Flow`, `Wireframes`, `UI`, `Komponenty`, `Archiwum`. No `Inspiracje` page: `design-ui` adds it only if the person chooses screenshots. Ask: „Zakładam?”
+4. After "tak", create the file, give the link, and write it into `BRIEF.md` as a source. If you cannot create it, say so plainly and give numbered steps, then ask for the link.
+
+**GitHub step** (propose first, act only after "tak"):
+
+1. In a thread, check which GitHub account is connected and list its repositories.
+2. If a repository for this project exists, name it and confirm write access.
+3. If not, propose a name (short, lowercase, hyphens) and private visibility. If you cannot create it, give numbered steps for github.com and ask the person to tell you when it exists; if it exists but you cannot see it, give the Claude GitHub app access link.
+4. If no GitHub account is connected, explain in one sentence what connecting gives and offer the connector card.
+
+Finish by listing enabled skills that overlap with this plugin (another setup or process skill) and propose turning them off, saying that this applies to the whole account. Leave unrelated skills alone. Recommend extra skills only if you confirmed they exist. For web projects with mockups in code, mention Orbito (github.com/uncool-pro/orbito) after checking its current status; if the person picks it, there is one lead only: use `.orbito/process.md` instead of our state files and add only our rules, reports and reviews.
+
+## 5. Structure proposal (gate)
+
+Show one proposal, not a menu:
+
+1. The six project files and where they live: in the repo, or in the shared project files folder until there is one.
+2. **Ustawienia domyślne**, each with "zmień, jeśli chcesz": where builds and tests run; checks after every change for this platform (iOS: builds, tests pass, screen matches Figma, readable with large text; web: builds, screen matches Figma at 375 and 1280 px, keyboard focus visible); the approval list (rule 4) with "czy coś dopisać?".
+3. The fourteen rules in one line each.
+4. The process (stages, owners, three gates, one thread per phase) and the first task: the UX phase.
+
+If something the person said conflicts with a default rule, use the conflict format. Wait for approval or changes.
+
+## 6. Write the files (gate) and finish setup
+
+After approval, create the files from the templates in `project-files.md`, then:
+
+1. Add this block to the project instructions (Project settings > Memory > Project instructions), with the person's approval:
+   ```
+   Design project (Hard Hat, design-project-coordinator):
+   - Before every task read CLAUDE.md and docs/project/STATE.md and follow the 14 rules in CLAUDE.md.
+   - If the repo is not attached, these files are in the shared project files folder under docs/project/.
+   - A thread writes only its own section of STATE.md and proposes changes to other files there.
+   ```
+2. Show the list of created files with their paths.
+3. Show the commands table.
+4. Propose the UX phase. On "tak", start its thread with a brief.
+
+## 7. Existing project mode
+
+Use it when the project already has files or the person asks to add this setup. It may only improve how the project works; it must not break anything.
+
+1. Review, read only: `CLAUDE.md`, docs, repo structure, Figma, project instructions.
+2. Report: what exists and which role it fills (for example "your TODO.md acts as PLAN.md"), which stage the project is really at, what is missing, where current rules conflict with these rules.
+3. Ask only about gaps, usually 2–4 questions.
+4. Propose clean-up steps, most important first, each as a diff: what, where, why.
+5. Apply each one only after its own "tak".
+
+Guarantees: existing files only get additions; nothing is replaced, deleted or moved (a move is a copy; the original stays). With a repo, commit before the first write and say how to undo. Without a repo, say that the change cannot be undone automatically and ask before writing. With two state sources, propose which one stays and never maintain both. For a long `CLAUDE.md`, propose shortening it; do not shorten it yourself.
