@@ -6,11 +6,12 @@ A Claude plugin that guides a product designer and Claude through the full desig
 
 | Part | Type | Version | State |
 | --- | --- | --- | --- |
-| `design-project-coordinator` | skill | 0.8.0 | Draft: stage map, team, gates, file ownership, change procedure, references/ |
-| `design-ux` | skill | 0.2.0 | Draft: UX phase with IA, flows, wireframes, checking the designer's frames |
-| `design-ui` | skill | 0.2.0 | Draft: three roads (own direction, kit, kit plus own layer), tokens, hi-fi, checking the designer's frames |
-| `design-build` | skill | 0.1.0 | Draft: SwiftUI or HTML/CSS, tokens first, verified against Figma |
-| `design-auditor` | subagent | 0.1.0 | Draft: read-only gate reviews, computed contrast |
+| `design-project-coordinator` | skill | 0.9.0 | Draft: two working modes, stage map, gates recorded in DECISIONS.md, zmiana and cofnij, existing-product path |
+| `design-ux` | skill | 0.3.0 | Draft: UX phase with IA, flows, wireframes, checking the designer's frames |
+| `design-ui` | skill | 0.3.0 | Draft: creative method (inventory, idea sentence, competitor test, variants, random bold variant, screenshot critique), kit and technology as one decision |
+| `design-build` | skill | 0.2.0 | Draft: SwiftUI or HTML/CSS, tokens first, verified against Figma |
+| `design-audit` | skill | 0.1.0 | Draft: the review method, one source for both auditor forms |
+| `design-auditor` | subagent | 0.2.0 | Draft: runs design-audit in Claude Code, Figma write tools blocked |
 
 ## Plan
 
