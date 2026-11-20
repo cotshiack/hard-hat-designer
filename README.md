@@ -14,6 +14,12 @@ A Claude plugin that guides a product designer and Claude through the full desig
 | `design-audit` | skill | 0.2.0 | Draft: the review method, one source for both auditor forms, copy checks |
 | `design-auditor` | subagent | 0.2.0 | Draft: runs design-audit in Claude Code, Figma write tools blocked |
 
+## Install
+
+- claude.ai (chat, Cowork, desktop app): Customize > Plugins > Add > Add marketplace, enter `cotshiack/hard-hat-designer`, then install `hard-hat`. For a private repo, connect GitHub and give the Claude GitHub App access when the dialog asks.
+- Or Customize > Plugins > Add > Upload plugin with a .zip of this repository.
+- Claude Code: `/plugin marketplace add cotshiack/hard-hat-designer`, then `/plugin install hard-hat@hard-hat-designer`.
+
 ## Plan
 
 The architecture plan (in Polish) is a Claude Doc: https://claude.ai/artifact/A11p213DvMNojjbPy8Sd1g
