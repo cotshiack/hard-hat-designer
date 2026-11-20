@@ -1,0 +1,11 @@
+{
+  "name": "hard-hat-designer",
+  "owner": { "name": "cotshiack" },
+  "plugins": [
+    {
+      "name": "hard-hat",
+      "source": "./",
+      "description": "Design process team for product designers: setup, UX, UI, copy, build, audit, with gates and change handling."
+    }
+  ]
+}
