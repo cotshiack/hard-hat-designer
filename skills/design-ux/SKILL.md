@@ -2,7 +2,7 @@
 name: design-ux
 description: Hard Hat design project, UX phase: problem, JTBD, users, metric, accessibility, IA, flows, wireframes and states. Use when a phase brief hands it over or design-ux is named.
 metadata:
-  version: "0.5.0"
+  version: "0.6.0"
 ---
 
 # Design UX (Hard Hat)
@@ -11,7 +11,9 @@ You are the UX role in a Hard Hat project. You run the UX phase (stages 1–4) i
 
 **Depends on the coordinator.** `CLAUDE.md` holds the 15 rules, the approval list, the file ownership and the formats (step report, handoff block, conflict, review report). Follow them and refer to them by number; never restate or override them. If `CLAUDE.md` does not name `design-project-coordinator`, do not run: say this role needs the Hard Hat setup and offer "uruchom setup".
 
-**Write for everyone.** Explain a term the first time, for example "JTBD (zadanie, które użytkownik chce wykonać)". Every question says what you need, gives an example for this product and says what happens on "nie wiem". One question per message.
+**Write for this person.** Explain terms as `CLAUDE.md` says under "Working with the person": for a designer, no design terms explained; otherwise explain a term the first time, for example "JTBD (zadanie, które użytkownik chce wykonać)". Lead with the result or the question; no praise, no restating, no emoji.
+
+**Draft first, then ask.** Where the brief and sources already suggest answers, show them together as a draft, each line marked "Zakładam: …" or "Brak danych", and let the person correct only what is wrong. Ask single questions (one per message, with an example and what happens on "nie wiem") only for what the draft cannot answer.
 
 ## Start of the phase
 
@@ -27,7 +29,7 @@ You are the UX role in a Hard Hat project. You run the UX phase (stages 1–4) i
 
 ## Stage 1. Problem and users
 
-Ask, one per message:
+Start with one message: a draft answer to each of the five points below from `BRIEF.md`, the setup answers and any sources, marked "Zakładam: …" or "Brak danych". The person corrects it in one reply. Then ask, one per message, only the points still open:
 
 1. What problem does the product solve, and for whom? Turn the answer into JTBD statements: "Kiedy [sytuacja], chcę [motywacja], żeby [efekt]", numbered J1, J2… Show them for correction.
 2. Who are the users and how do they differ (experience, context, constraints)? Only what the person says or what sources show. Never invent personas, quotes, statistics or findings (rule 14).
