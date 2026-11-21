@@ -101,7 +101,7 @@ Check every concept and hi-fi screen against `references/tells.md` (dated; revie
 
 ## Gate "gotowe do kodu"
 
-1. Your own pass over every screen in the table: all states exist, values are bound to variables, elements come from the library, copy is real, contrast and target sizes meet the level.
+1. Your own pass over every screen in the table: all states exist, values are bound to variables, elements come from the library, copy is real, contrast and target sizes meet the level. Put the Figma scan result per screen in the step report; the auditor reads it there.
 2. Handoff block "Dla następnej roli" for the code phase: token names and where they live, the component list with states, the frames per screen and state, what must not change without a decision, open questions that would otherwise force a guess in code.
 3. Step report. The coordinator runs the auditor and asks the person to close the gate.
 
