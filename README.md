@@ -6,7 +6,7 @@ A Claude plugin that guides a product designer and Claude through the full desig
 
 | Part | Type | Version | State |
 | --- | --- | --- | --- |
-| `design-project-coordinator` | skill | 0.14.0 | Draft: two working modes, model choice per task, procedures (zmiana, dodaj ekran, cofnij) in `references/`, how much to explain asked in setup, colleague tone, stage map, gates recorded in DECISIONS.md, zmiana and cofnij, existing-product path |
+| `design-project-coordinator` | skill | 0.14.1 | Draft: two working modes, model choice per task, procedures (zmiana, dodaj ekran, cofnij) in `references/`, how much to explain asked in setup, colleague tone, stage map, gates recorded in DECISIONS.md, zmiana and cofnij, existing-product path |
 | `design-ux` | skill | 0.6.0 | Draft: UX phase with a draft-first start, IA, flows, wireframes, checking the designer's frames |
 | `design-ui` | skill | 0.6.0 | Draft: creative method in `references/` (mode, quality bar, inventory and the rut, idea sentence, plan before drawing, three variants with a dealt bold one, dated tells list, measured Figma scan, steering words), kit and technology as one decision |
 | `design-build` | skill | 0.3.0 | Draft: SwiftUI or HTML/CSS, tokens first, verified against Figma |

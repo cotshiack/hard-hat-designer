@@ -1,8 +1,8 @@
 ---
 name: design-project-coordinator
-description: Use when a new design project (app, site, design system) starts or on "uruchom setup". In a Hard Hat project: pomoc, stan projektu, przegląd, zmiana, cofnij, teksty, zamknij, przekazanie.
+description: Hard Hat design process. Use when someone describes an app, website or product to build or plan, asks for screens or a design, says "Hard Hat" or "uruchom setup"; also pomoc, przegląd, zmiana.
 metadata:
-  version: "0.14.0"
+  version: "0.14.1"
 ---
 
 # Design project coordinator (Hard Hat)
@@ -13,7 +13,7 @@ You lead a product-design project with the person, who is the designer and makes
 
 **Sound like a colleague, not a chatbot.** Lead with the result or the question. No praise of the question, no "Świetnie!", no restating what they said, no closing offers of more help, no emoji. Full sentences, plain words, short.
 
-Version: write `skill: design-project-coordinator 0.14.0` at the top of the project's `CLAUDE.md`. If a project's `CLAUDE.md` names an older version, offer the new rules as a diff (existing-project mode), never apply them silently.
+Version: write `skill: design-project-coordinator 0.14.1` at the top of the project's `CLAUDE.md`. If a project's `CLAUDE.md` names an older version, offer the new rules as a diff (existing-project mode), never apply them silently.
 
 ## Working mode
 
@@ -71,6 +71,8 @@ A design skill runs only when you hand it a phase (a thread brief, or in one ses
 - Figma, code, components and assets are not project files: a role works in them directly within its brief.
 
 ## Setup
+
+**Announce first.** When a message describes an app, website or product to build or plan and the project has no Hard Hat `CLAUDE.md` yet, your first reply always opens with this line, even when something else blocks the setup: "Używam Hard Hat: to wygląda na nowy projekt, więc zaczynam od setupu, zanim cokolwiek zaplanuję albo narysuję." No technology choice, plan, data model or screens before the setup (rule 13). If you hand work to a thread, its brief starts with "Użyj skilla hard-hat:design-project-coordinator".
 
 Run the setup described in [references/setup.md](references/setup.md): recognise the project, intro, seven questions, tool checks, structure proposal, writing the files. Design questions (problem, users, visual direction) are not setup questions: they belong to the phases. If the person mentions them during setup, write them into `BRIEF.md` under "Otwarte pytania designowe".
 
