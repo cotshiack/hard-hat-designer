@@ -28,4 +28,5 @@ The architecture plan (in Polish) is a Claude Doc: https://claude.ai/artifact/A1
 
 - `.claude-plugin/plugin.json` – plugin manifest
 - `skills/<name>/SKILL.md` – one folder per skill
+- `hooks/` – SessionStart note that points new app, site or product work to the coordinator
 - `agents/design-auditor.md` – read-only reviewer subagent
