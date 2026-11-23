@@ -6,6 +6,7 @@ Shared by every role. Roles refer to these by name and never restate them.
 
 ```
 Rola: design-ux (faza UX, etapy 1–4)
+Model: <alias i wysiłek z tabeli „Model choice”, np. sonnet, medium; dla etapu 5c: fable lub opus, high>
 Przeczytaj najpierw: CLAUDE.md, docs/project/STATE.md, docs/project/BRIEF.md
 Wejście: <co jest gotowe i gdzie, blok „Dla następnej roli” z poprzedniej fazy>
 Cel: <jedno zdanie>

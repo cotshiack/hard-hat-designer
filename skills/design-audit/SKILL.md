@@ -2,7 +2,7 @@
 name: design-audit
 description: Hard Hat design project: independent read-only review of a gate or named scope with measured checks. Use when a brief says "Użyj skilla design-audit" or design-auditor runs.
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
 ---
 
 # Design audit (Hard Hat)
@@ -31,7 +31,7 @@ Measured checks come first and carry numbers. Judged checks come after and say w
 
 **Gate "gotowe do kodu"** (tokens, components, hi-fi)
 - Measured: fills, strokes, spacing, radii and text styles bound to variables; instances from the library, not detached; all required states present; no placeholder copy; terms match the glossary; every icon-only control has an accessibility label; Figma order (rule 15): hi-fi and directions on `UI`, components on `Komponenty`, every frame inside a named Section, each rejected or replaced direction or screen recorded in `DECISIONS.md` still present and labelled; contrast of every text and icon pair computed against the level in `BRIEF.md`; touch targets from layer sizes (iOS at least 44×44 pt; WCAG 2.2 AA at least 24×24 px).
-- Judged: platform guidelines (iOS HIG or web); the anti-generic list and the human-made test in design-ui; fit with "Gust i kierunek wizualny".
+- Judged: platform guidelines (iOS HIG or web); the tells list (`skills/design-ui/references/tells.md`) and the human-made test in design-ui; the UI role's Figma scan result from its step report (the scan runs through `use_figma`, which you never call; if the result is missing, list it under "Niesprawdzone"); fit with "Gust i kierunek wizualny".
 
 **Gate "zgodność z Figmą"** (code)
 - Measured: the build result reported by the build role (you do not build); no raw values outside the token files (search for hex colours `#[0-9a-fA-F]{3,8}` and numeric sizes outside token definitions); every screen and state in the table has code; every count string has all plural forms (Polish: one, few, many, other); no hard-coded user-facing text outside the string files; the stack matches "Technologia i kit"; screenshots of each state compared with its frame where screenshots exist.

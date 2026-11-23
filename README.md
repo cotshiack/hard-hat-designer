@@ -6,13 +6,13 @@ A Claude plugin that guides a product designer and Claude through the full desig
 
 | Part | Type | Version | State |
 | --- | --- | --- | --- |
-| `design-project-coordinator` | skill | 0.11.0 | Draft: two working modes, stage map, gates recorded in DECISIONS.md, zmiana and cofnij, existing-product path |
-| `design-ux` | skill | 0.5.0 | Draft: UX phase with IA, flows, wireframes, checking the designer's frames |
-| `design-ui` | skill | 0.5.0 | Draft: creative method (inventory, idea sentence, competitor test, variants, random bold variant, screenshot critique), kit and technology as one decision |
+| `design-project-coordinator` | skill | 0.13.0 | Draft: two working modes, model choice per task, how much to explain asked in setup, colleague tone, stage map, gates recorded in DECISIONS.md, zmiana and cofnij, existing-product path |
+| `design-ux` | skill | 0.6.0 | Draft: UX phase with a draft-first start, IA, flows, wireframes, checking the designer's frames |
+| `design-ui` | skill | 0.6.0 | Draft: creative method in `references/` (mode, quality bar, inventory and the rut, idea sentence, plan before drawing, three variants with a dealt bold one, dated tells list, measured Figma scan, steering words), kit and technology as one decision |
 | `design-build` | skill | 0.3.0 | Draft: SwiftUI or HTML/CSS, tokens first, verified against Figma |
-| `design-copy` | skill | 0.1.0 | Draft: interface text support role (voice, glossary, state copy, strings, plurals, accessibility labels) |
-| `design-audit` | skill | 0.3.0 | Draft: the review method, one source for both auditor forms, copy checks |
-| `design-auditor` | subagent | 0.2.0 | Draft: runs design-audit in Claude Code, Figma write tools blocked |
+| `design-copy` | skill | 0.2.0 | Draft: interface text support role (voice, glossary, state copy, strings, plurals, accessibility labels), dated list of copy that reads as generated |
+| `design-audit` | skill | 0.3.1 | Draft: the review method, one source for both auditor forms, copy checks |
+| `design-auditor` | subagent | 0.2.1 | Draft: runs design-audit in Claude Code on `sonnet`, Figma write tools blocked |
 
 ## Install
 

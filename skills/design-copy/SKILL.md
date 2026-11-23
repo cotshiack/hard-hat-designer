@@ -2,7 +2,7 @@
 name: design-copy
 description: Hard Hat design project: interface text (voice, glossary, state copy, errors, permissions, strings, plurals, accessibility labels). Use when a role asks or on "teksty".
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Design copy (Hard Hat)
@@ -46,6 +46,20 @@ For each core term: the term, what it means, words to avoid, for example "przepi
 - **Notifications:** the content first, the app's voice second; no clickbait.
 - **Accessibility labels:** what an icon-only control does ("Dodaj do ulubionych"), not what it looks like ("serce").
 
+## Copy that reads as generated
+
+Last reviewed: 2026-11. Like visual tells, these began as habits and now mark text as written by a model. Avoid them unless the voice in `BRIEF.md` calls for one; then record why.
+
+- Marketing verbs and promises on task screens: „Odkryj”, „Odblokuj”, „Przenieś … na wyższy poziom”, „bezproblemowo”, „w kilku prostych krokach”, „Twój osobisty asystent”.
+- Cheering: exclamation marks, „Gotowe! 🎉”, „Świetnie!”, „Hurra”, emoji in any interface text.
+- Filler and hedging: „Wygląda na to, że…”, „Pamiętaj, że…”, „Po prostu…”, „Nie martw się”.
+- The model's punctuation: dashes joining clauses, three-part lists by habit, a colon before every punchline, Title Case In Headings (Polish uses sentence case).
+- Generic titles: „Witaj ponownie”, „Twój pulpit”, „Wszystko w jednym miejscu”, a heading that names the screen instead of saying what is on it.
+- Anglicisms and calques where Polish has a plain word („dashboard” → „pulpit” only if users say it; „onboarding” never on screen).
+- Talking about the app instead of the user's task („Aplikacja umożliwia…”).
+
+Test: read the screen aloud as a friend who uses the product would say it. What they would not say goes. Removing a phrase is not enough: say the concrete thing instead (the number, the object, the next step).
+
 ## Polish specifics
 
 - **Plurals have three forms** (1 przepis, 2–4 przepisy, 5+ przepisów, and 0 przepisów). Every count string gets all forms in the string catalog; never "przepis(ów)".
@@ -59,7 +73,8 @@ For each core term: the term, what it means, words to avoid, for example "przepi
 2. Every term matches the glossary.
 3. Lengths fit the components at the largest text size (check the frame or ask the role).
 4. Every count has its plural forms; every icon-only control has a label.
-5. Nothing invented: no numbers, claims, prices, legal text or promises that no source gives (rule 14). Legal and privacy text comes from the person or their lawyer; mark it as needed.
+5. No phrase from "Copy that reads as generated", unless the voice calls for it and it is recorded.
+6. Nothing invented: no numbers, claims, prices, legal text or promises that no source gives (rule 14). Legal and privacy text comes from the person or their lawyer; mark it as needed.
 
 Then a short step report in the calling role's section of `STATE.md`.
 
@@ -73,3 +88,5 @@ Then a short step report in the calling role's section of `STATE.md`.
 | "A copy deck document would help" | Copy lives in Figma and string files |
 | "I'll promise 'w 5 minut', sounds good" | Only what a source supports |
 | "Two words for the same thing is fine" | One term, from the glossary |
+| "„Odkryj nowe możliwości!” sounds friendly" | Say the concrete thing; no marketing on task screens |
+| "A little 🎉 adds warmth" | Warmth comes from the voice, not emoji |
