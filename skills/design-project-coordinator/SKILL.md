@@ -1,6 +1,6 @@
 ---
 name: design-project-coordinator
-description: Use when a new design project (app, site, design system) starts or on "uruchom setup". In a Hard Hat project: pomoc, stan projektu, przegląd, zmiana, cofnij, teksty, zamknij, przekazanie.
+description: Hard Hat design process. Use when a design project starts (app, site, design system), when asked to design or draw screens, on "Hard Hat" or "uruchom setup", and for pomoc, przegląd, zmiana, cofnij.
 metadata:
   version: "0.13.0"
 ---
