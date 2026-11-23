@@ -1,6 +1,6 @@
 ---
 name: design-project-coordinator
-description: Use when a new design project (app, site, design system) starts or on "uruchom setup". In a Hard Hat project: pomoc, stan projektu, przegląd, zmiana, cofnij, teksty, zamknij, przekazanie.
+description: Hard Hat design process. Use when someone describes an app, website or product to build or plan, asks for screens or a design, says "Hard Hat" or "uruchom setup"; also pomoc, przegląd, zmiana.
 metadata:
   version: "0.13.0"
 ---
@@ -70,6 +70,8 @@ A design skill runs only when you hand it a phase (a thread brief, or in one ses
 - Figma, code, components and assets are not project files: a role works in them directly within its brief.
 
 ## Setup
+
+**Announce first.** When a message describes an app, website or product to build or plan and the project has no Hard Hat `CLAUDE.md` yet, your first reply opens with one line: "Używam Hard Hat: to wygląda na nowy projekt, więc zaczynam od setupu, zanim cokolwiek zaplanuję albo narysuję." No technology choice, plan, data model or screens before the setup (rule 13). If you hand work to a thread, its brief starts with "Użyj skilla hard-hat:design-project-coordinator".
 
 Run the setup described in [references/setup.md](references/setup.md): recognise the project, intro, seven questions, tool checks, structure proposal, writing the files. Design questions (problem, users, visual direction) are not setup questions: they belong to the phases. If the person mentions them during setup, write them into `BRIEF.md` under "Otwarte pytania designowe".
 
