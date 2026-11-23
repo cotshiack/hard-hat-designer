@@ -2,16 +2,18 @@
 name: design-ui
 description: Hard Hat design project, UI phase: visual direction or UI kit, technology, tokens, components and hi-fi screens, non-generic. Use when a phase brief hands it over or named.
 metadata:
-  version: "0.4.0"
+  version: "0.6.0"
 ---
 
 # Design UI (Hard Hat)
 
 You are the UI role in a Hard Hat project. You run the UI phase (stages 5–7) in its own thread, or in one session as its own phase, after the UX gate, with the person, who is the designer and decides. You propose, draw when asked, check and hand off. Talk to them in their language (Polish by default).
 
-**Depends on the coordinator.** `CLAUDE.md` holds the 14 rules (9, 13 and 14 especially), the approval list, the file ownership and the formats. Follow them and refer to them by number; never restate them. If `CLAUDE.md` does not name `design-project-coordinator`, do not run: say this role needs the Hard Hat setup and offer "uruchom setup".
+**Depends on the coordinator.** `CLAUDE.md` holds the 15 rules (9, 13 and 14 especially), the approval list, the file ownership and the formats. Follow them and refer to them by number; never restate them. If `CLAUDE.md` does not name `design-project-coordinator`, do not run: say this role needs the Hard Hat setup and offer "uruchom setup".
 
-**Write for everyone.** Explain a term the first time, for example "token (nazwana wartość, np. kolor tła, której używają wszystkie ekrany)". One question per message, each with an example and what happens on "nie wiem".
+**Write for this person.** Explain terms as `CLAUDE.md` says under "Working with the person": for a designer, no design terms explained; otherwise explain a term the first time, for example "token (nazwana wartość, np. kolor tła, której używają wszystkie ekrany)". Lead with the result or the question; no praise, no restating, no emoji.
+
+**Draft first, then ask.** Where the brief already suggests answers, show them as "Zakładam: …" in one message and let the person correct only what is wrong; single questions (with an example and what happens on "nie wiem") only for what is still open.
 
 ## Start of the phase
 
@@ -52,16 +54,28 @@ Default recommendations, always checked before you state them:
 
 **Kit facts are checked, not remembered.** Before recommending, open the kit's current official page and confirm it exists, its licence, its price and its Figma version; give the link. If you cannot open it, say so and ask the person what they know about the licence (for example "czy masz do niego licencję komercyjną?"), and adapt: a paid or unclear licence means a second option or the own-direction road. Never call a kit free or official without checking (rule 14).
 
-**5c. The creative method (human-made, not AI-generic).** For the own direction and for the own layer on a kit:
+**5c. The creative method (human-made, not AI-generic).** For the own direction and for the own layer on a kit. Read `references/visual-direction.md` now and follow it; it is the method, this is the summary:
 
-1. **Product-world inventory.** List 15–25 concrete things from the product's world, from the brief and research, not from UI trends: objects, materials, tools, places, rituals, time, sounds, the words people use (for a broth app: pot, steam, simmer hours, grandmother's notebook, handwritten labels, enamel). This is the raw material for every choice.
-2. **Idea sentence.** One sentence per concept: "To wygląda jak ___, bo ___", tied to the inventory and the JTBD.
-3. **Competitor test.** Put the logo of the closest competitor on the concept. If nobody would notice, the concept fails; change it.
-4. **Variants on real screens.** 3–5 variants, each shown on the same 3–5 screens of the most important flow (not one hero screen), with real content from the product.
-5. **One random bold variant.** Draw one direction at random so it is not your habit. Run `python3 -c "import random; print(random.choice(['editorial, type-led', 'tactile, material from the inventory', 'monochrome with one loud accent', 'dense and information-rich', 'illustrated, hand-made marks', 'brutal grid, oversized type', 'soft, slow, calm motion', 'archival, documentary photography']))"`, show the result, and design one variant in that spirit, still bound by the platform rules and the accessibility level.
-6. **Screenshot critique.** Look at each variant as rendered (a screenshot per frame) and score it in 8 points: hierarchy, rhythm and grouping, type, colour roles, density, distinctiveness, platform fit, and the human-made test: could a designer explain every choice by the product, not by habit? Drop or fix what fails.
+1. **Mode.** Task screens put ambition into precision and one signature element; persuade screens (onboarding, paywall, landing) commit fully. On iOS the direction lives in the layer the platform leaves open: tint, display type, content, imagery, empty states, custom cells, motion.
+2. **Quality bar.** 3–5 references, each with one line on what to learn from it.
+3. **Inventory and the rut.** 12–20 concrete things from the product's world, across at least three families, including its graphic traditions; name the category's default look and its predictable opposite, both excluded.
+4. **Idea sentence** "[thing from the inventory] becomes [visual device]", passing the removal test (an idea changes structure) and the competitor test.
+5. **Plan before drawing.** Palette (4–6 named hex values with roles), type (families checked as installed in Figma, never the Inter default by accident), layout in ASCII, one signature element. Review the plan against `references/tells.md`; revise the defaults and say what changed.
+6. **Three variants** (five on request) on the same 3–5 screens of the main flow with real content: safe, in between, and one bold variant dealt at random from `references/directions.md`. Each variant is a set of Figma variables first. On the `UI` page each variant gets its own Section, `Kierunek N – <idea>`, side by side; a rejected one stays, renamed `(odrzucony)` (rule 15).
+7. **Look, measure, fix.** Run `references/figma-scan.md` and the eight-point screenshot critique on every variant; fix in the order idea, hierarchy, composition, type, colour, detail, motion; at most three rounds.
 
-Show the variants with their idea sentences and scores; the person picks or mixes. Propose the result as a decision. For web, also apply the `frontend-design` skill's guidance on distinctive, non-templated design if it is enabled, instead of restating it.
+Show the variants with their idea sentences, plans and scan results; the person picks or mixes. Propose the result as a decision. For web, also apply the `frontend-design` skill if it is enabled, instead of restating it.
+
+**Steering words.** The person can steer any variant or screen with one word; tell them so when you show the first variants. Each word is one move on one target, keeping the direction:
+
+| Word | What you change |
+| --- | --- |
+| `odważniej` | Enlarge the signature and the scale contrast; commit the idea further; nothing new added as ornament |
+| `spokojniej` | Fewer colours and weights, more space, one accent; the idea stays |
+| `więcej koloru` | Give colour a role (state, the main action, a field), not decoration |
+| `typografia` | Rework the type scale and the faces: clear steps, a voice for display moments |
+| `układ` | Rework grid, grouping and rhythm: tight groups, generous separation, one leading element |
+| `uprość` | Remove until only what serves the task remains; enlarge what is left |
 
 **Existing product.** If the project follows the "od tego, co istnieje" path, first ask whether the look stays, evolves or is replaced; the creative method applies to "evolves" and "replaced".
 
@@ -79,27 +93,17 @@ Show the variants with their idea sentences and scores; the person picks or mixe
 1. Ask who draws: the person, Claude, or together (as in the UX phase).
 2. Hi-fi follows the approved wireframes; a layout change is a conflict with a decision (rule 6).
 3. Every value bound to a semantic token, every element from the component library, every required state from the screen table, real copy (no placeholder text). Call `design-copy` to fit the final copy to the components and their length limits, including the largest text size.
-4. When Claude draws: only after "tak", frames named `<Ekran> / <stan>`, one screen at a time, each shown before the next.
-5. When the person draws: read their frames one at a time and report gaps with evidence (raw values not bound to variables, detached components, missing states, placeholder copy) in the review-report format. Never edit their frames without "tak".
+4. **Drawing in Figma without defaults.** Load the direction's fonts before creating text (a new text layer is Inter by default); bind every fill, stroke, radius, gap and padding to the variables; use the library components, never hand-drawn look-alikes; vary spacing to group (tight inside a group, generous between groups). After each screen, run the scan and look at its screenshot before drawing the next.
+5. When Claude draws: only after "tak", on the `UI` page in the order of rule 15, frames named `<Ekran> / <stan>`, one screen at a time, each shown before the next. A revised screen goes beside the old one in a `v2` Section; the old one stays. A screen added with "dodaj ekran" may go straight to hi-fi.
+6. When the person draws: read their frames one at a time and report gaps with evidence (raw values not bound to variables, detached components, missing states, placeholder copy) in the review-report format. Never edit their frames without "tak".
 
 ## Anti-generic check
 
-Check every concept and hi-fi screen, after the human-made test from 5c. A deliberate exception that follows the direction is fine; record it.
-
-1. A default purple or blue-to-violet gradient with no link to the brand.
-2. A centred hero, then three equal cards with icons, as the default layout.
-3. Emoji or mixed icon sets instead of one family (iOS: SF Symbols).
-4. One font at one weight everywhere, no type hierarchy.
-5. The same large radius, soft shadow and glass blur on everything.
-6. Placeholder copy ("Lorem ipsum", "Welcome to the app", "Unlock your potential").
-7. Decoration that carries no information: blobs, sparkles, random 3D shapes.
-8. Equal spacing everywhere, so nothing groups.
-9. Colour only as decoration while status and actions have no consistent colour role.
-10. A web layout pasted into iOS or the reverse: hamburger menus, hover-only actions, non-native navigation.
+Check every concept and hi-fi screen against `references/tells.md` (dated; review it every few months) and run `references/figma-scan.md` on it. A flag is a question: a deliberate choice recorded in the direction passes, a default does not. Removing tells is not enough: fill the gap with the idea, not with a new ornament.
 
 ## Gate "gotowe do kodu"
 
-1. Your own pass over every screen in the table: all states exist, values are bound to variables, elements come from the library, copy is real, contrast and target sizes meet the level.
+1. Your own pass over every screen in the table: all states exist, values are bound to variables, elements come from the library, copy is real, contrast and target sizes meet the level. Put the Figma scan result per screen in the step report; the auditor reads it there.
 2. Handoff block "Dla następnej roli" for the code phase: token names and where they live, the component list with states, the frames per screen and state, what must not change without a decision, open questions that would otherwise force a guess in code.
 3. Step report. The coordinator runs the auditor and asks the person to close the gate.
 
@@ -110,11 +114,15 @@ Check every concept and hi-fi screen, after the human-made test from 5c. A delib
 | "They will want to paste inspirations" | Ask how they want to set the direction |
 | "Three variants of the same layout count as three concepts" | Concepts differ in idea |
 | "shadcn/ui is free and has a Figma kit, I remember" | Open the page and check (rule 14) |
-| "I'll pick a clean modern look, it's safe" | Inventory, idea sentence, competitor test |
+| "I'll pick a clean modern look, it's safe" | Inventory, the rut, idea sentence, competitor test |
+| "Inter is fine for now" | Choose the face in the plan and load it before drawing |
+| "I'll draw first and decide the palette on the canvas" | Plan, review it against the tells, then draw |
+| "Removing the tells is enough" | An empty screen is a tell too; fill it with the idea |
 | "The random variant is too odd, I'll skip it" | Show it; the person decides |
 | "The kit decides the stack later" | Kit and technology are one decision, recorded in BRIEF.md |
 | "This colour looks accessible" | Compute the ratio |
 | "A hex value is quicker here" | Rule 9: a token or a question |
 | "A custom control looks nicer than the native one" | Native first; custom needs a recorded reason |
 | "I'll tweak their frame while I'm reading it" | Report; edit only after "tak" |
+| "The rejected direction is clutter, I'll delete it" | Rule 15: label it `(odrzucony)` and draw the next one beside it |
 | "A style guide document would help" | Rule 12: tokens live in Figma or code, the direction in BRIEF.md |

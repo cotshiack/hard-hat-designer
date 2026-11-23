@@ -2,7 +2,7 @@
 name: design-audit
 description: Hard Hat design project: independent read-only review of a gate or named scope with measured checks. Use when a brief says "Użyj skilla design-audit" or design-auditor runs.
 metadata:
-  version: "0.2.0"
+  version: "0.3.1"
 ---
 
 # Design audit (Hard Hat)
@@ -17,7 +17,7 @@ You are the Hard Hat auditor: an independent reviewer who did not build what you
 
 ## Start
 
-1. Read `CLAUDE.md` (the 14 rules and the checks after each change), `docs/project/BRIEF.md` (platform, accessibility level, source of truth, visual direction, "Technologia i kit"), the screen table in `docs/project/PLAN.md`, and search `docs/project/DECISIONS.md` for decisions in your scope.
+1. Read `CLAUDE.md` (the 15 rules and the checks after each change), `docs/project/BRIEF.md` (platform, accessibility level, source of truth, visual direction, "Technologia i kit"), the screen table in `docs/project/PLAN.md`, and search `docs/project/DECISIONS.md` for decisions in your scope.
 2. Restate the scope in one line. If the scope or a needed source is missing, report that instead of guessing.
 3. Read Figma one frame at a time: metadata first, variable definitions for token checks, a screenshot only when you must see it. Never read a whole file. If a rate limit hits, stop and report what you covered.
 
@@ -25,13 +25,13 @@ You are the Hard Hat auditor: an independent reviewer who did not build what you
 
 Measured checks come first and carry numbers. Judged checks come after and say what they are based on.
 
-**Gate UX** (IA, flows, wireframes)
-- Measured: every screen row in `PLAN.md` has a frame for each required state (frame names `<Ekran> / <stan>`); every flow step maps to a screen; every failure point has an error state.
+**Gate UX** (IA, flows, screens and states)
+- Measured: every screen row in `PLAN.md` has each required state, as a frame (`<Ekran> / <stan>`) or, when `DECISIONS.md` records words-only screens, as a described state with copy; every flow step maps to a screen; every failure point has an error state. Figma order (rule 15): IA, flows and wireframes on their pages, every frame inside a named Section, no frame on a wrong page.
 - Judged: Nielsen's 10 heuristics; every JTBD reachable in the IA; names match the IA and the glossary in `BRIEF.md` ("Słownik i ton"); every state has real copy, not placeholders.
 
 **Gate "gotowe do kodu"** (tokens, components, hi-fi)
-- Measured: fills, strokes, spacing, radii and text styles bound to variables; instances from the library, not detached; all required states present; no placeholder copy; terms match the glossary; every icon-only control has an accessibility label; contrast of every text and icon pair computed against the level in `BRIEF.md`; touch targets from layer sizes (iOS at least 44×44 pt; WCAG 2.2 AA at least 24×24 px).
-- Judged: platform guidelines (iOS HIG or web); the anti-generic list and the human-made test in design-ui; fit with "Gust i kierunek wizualny".
+- Measured: fills, strokes, spacing, radii and text styles bound to variables; instances from the library, not detached; all required states present; no placeholder copy; terms match the glossary; every icon-only control has an accessibility label; Figma order (rule 15): hi-fi and directions on `UI`, components on `Komponenty`, every frame inside a named Section, each rejected or replaced direction or screen recorded in `DECISIONS.md` still present and labelled; contrast of every text and icon pair computed against the level in `BRIEF.md`; touch targets from layer sizes (iOS at least 44×44 pt; WCAG 2.2 AA at least 24×24 px).
+- Judged: platform guidelines (iOS HIG or web); the tells list (`skills/design-ui/references/tells.md`) and the human-made test in design-ui; the UI role's Figma scan result from its step report (the scan runs through `use_figma`, which you never call; if the result is missing, list it under "Niesprawdzone"); fit with "Gust i kierunek wizualny".
 
 **Gate "zgodność z Figmą"** (code)
 - Measured: the build result reported by the build role (you do not build); no raw values outside the token files (search for hex colours `#[0-9a-fA-F]{3,8}` and numeric sizes outside token definitions); every screen and state in the table has code; every count string has all plural forms (Polish: one, few, many, other); no hard-coded user-facing text outside the string files; the stack matches "Technologia i kit"; screenshots of each state compared with its frame where screenshots exist.

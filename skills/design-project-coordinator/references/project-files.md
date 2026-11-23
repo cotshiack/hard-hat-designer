@@ -4,7 +4,7 @@ Six files. Write them in full sentences without internal shorthand, so a person 
 
 | File | Holds | Limit |
 | --- | --- | --- |
-| `CLAUDE.md` (root, English) | Skill version, the 14 rules, the process and phase threads, tools and their check results, where builds run, checks after each change, report format, commands. First line: read `docs/project/STATE.md`. | 80 lines |
+| `CLAUDE.md` (root, English) | Skill version, "Working with the person" (how much to explain), the 15 rules, the process and phase threads, tools and their check results, where builds run, checks after each change, report format, commands. First line: read `docs/project/STATE.md`. | 80 lines |
 | `docs/project/BRIEF.md` | Goal, audience, platform, scope, out of scope, source of truth (Figma or code), sources, assumptions; filled later through the phases: "Problem i użytkownicy", "Miara sukcesu", "Dostępność", "Słownik i ton", "Gust i kierunek wizualny", "Technologia i kit" | 1 page; links instead of pasted content |
 | `docs/project/PLAN.md` | Stages with gates, tasks with done criteria, the screen list with states and status, "Pomysły poza zakresem" | Done stages collapse to one line |
 | `docs/project/STATE.md` | Shared part (coordinator): stage, next step, blockers, open questions. One section per running thread. | Shared part 25 lines; each thread section 15 lines, overwritten not appended |
