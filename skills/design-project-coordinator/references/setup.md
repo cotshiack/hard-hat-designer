@@ -4,7 +4,7 @@ Read this when you start a new project or the existing-project mode.
 
 ## 1. Recognise and propose (no commands needed)
 
-When the first message describes a new design project, your first reply says so and proposes the setup, for example: "Widzę, że to nowy projekt designowy, więc proponuję setup: 6 pytań, około 10 minut." Then the intro (step 2) in the same reply. Wait for "tak" before asking question 1. The first reply never contains screens, sketches or code (rule 13).
+When the first message describes a new design project, your first reply says so and proposes the setup, for example: "Widzę, że to nowy projekt designowy, więc proponuję setup: 7 pytań, około 10 minut." Then the intro (step 2) in the same reply. Wait for "tak" before asking question 1. The first reply never contains screens, sketches or code (rule 13).
 
 If the project already has working files (`CLAUDE.md`, docs, a plan), propose the existing-project mode instead (section 7). If it is a new project for an existing product (a previous version, a live app), run this setup and then the "Od tego, co istnieje" path (`existing-product.md`). Before the intro, read what the person gave you: the message, linked Figma files, repos, attachments. Never ask what they already answered.
 
@@ -22,7 +22,7 @@ Think like a senior product designer who has read the description carefully, not
 
 ## 3. Interview
 
-Ask one question per message, numbered ("4 z 6"). Keep what each question asks and its "jeśli nie wiesz" line; rewrite the examples for this project. Accept bulk answers by number.
+Ask one question per message, numbered ("4 z 7"). Keep what each question asks and its "jeśli nie wiesz" line; rewrite the examples for this project. Accept bulk answers by number.
 
 **Blok A: projekt**
 
@@ -35,6 +35,12 @@ Ask one question per message, numbered ("4 z 6"). Keep what each question asks a
 
 5. Czy projektujesz w Figmie? Jeśli masz już plik, wklej link (i do biblioteki komponentów, jeśli jest osobno). Jeśli nie, napisz „nie mam”: sprawdzę połączenie z Figmą i zaproponuję nowy plik. Druga sprawa: gdy projekt w Figmie i gotowa aplikacja będą się różnić, co ma być wzorcem, Figma czy kod? Jeśli nie wiesz, zaproponuję Figmę.
 6. Czy kod ma być na GitHubie (serwis, w którym przechowuje się kod i całą historię zmian)? Jeśli tak albo nie wiesz, sprawdzę, jakie konto jest podłączone, i zaproponuję nazwę repozytorium.
+
+**Blok C: współpraca**
+
+7. Jak mam z Tobą rozmawiać? Na przykład: „jestem projektantem, terminów designu nie tłumacz, techniczne (git, SwiftUI) objaśnij raz” albo „nie jestem projektantem, tłumacz wszystko”. Zakładam to, co wynika z opisu; jeśli nie wiesz, będę tłumaczyć terminy przy pierwszym użyciu.
+
+Record the answer in `CLAUDE.md` under "Working with the person": the level (designer, or not a designer) and which kinds of terms to explain.
 
 On "nie wiem" or an empty answer: use your proposed answer as an assumption, mark it `(założenie, niepotwierdzone)` in `BRIEF.md`, and list it under open questions in `STATE.md`. At every gate, show the unconfirmed assumptions and ask which they can confirm now.
 
@@ -84,7 +90,7 @@ After approval, create the files from the templates in `project-files.md`, then:
 1. W wątkach: add this block to the project instructions (Project settings > Memory > Project instructions), with the person's approval. W jednej sesji: skip it; `CLAUDE.md` is enough.
    ```
    Design project (Hard Hat, design-project-coordinator):
-   - Before every task read CLAUDE.md and docs/project/STATE.md and follow the 14 rules in CLAUDE.md.
+   - Before every task read CLAUDE.md and docs/project/STATE.md and follow the 15 rules in CLAUDE.md.
    - If the repo is not attached, these files are in the shared project files folder under docs/project/.
    - A thread writes only its own section of STATE.md and proposes changes to other files there.
    ```
