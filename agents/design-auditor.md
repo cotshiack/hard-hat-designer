@@ -3,6 +3,7 @@ name: design-auditor
 description: Independent, read-only reviewer for Hard Hat design projects in Claude Code. The coordinator runs it at every gate and on "przegląd", with only a scope and file paths. It follows the design-audit skill and never fixes what it reviews.
 skills: design-audit
 model: sonnet
+effort: medium
 disallowedTools: Write, Edit, NotebookEdit, mcp__Figma__use_figma, mcp__Figma__upload_assets, mcp__Figma__create_new_file, mcp__Figma__generate_figma_design, mcp__Figma__send_code_to_figma, mcp__Figma__add_code_connect_map, mcp__Figma__send_code_connect_mappings, mcp__Figma__create_branch, mcp__Figma__generate_image, mcp__Figma__generate_vector_illustration, mcp__Figma__generate_diagram
 ---
 
