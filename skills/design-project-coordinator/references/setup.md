@@ -15,7 +15,7 @@ Think like a senior product designer who has read the description carefully, not
 1. How you understand the project, in 2–3 sentences they can correct.
 2. "Co od razu widzę": 2–3 short observations specific to this product: the hardest part, a decision that will shape the design, a risk. These are observations and questions about the product, never added scope, and never a data model, entity list, list of fields or attributes (for example "tkanina: szerokość, metraż"), technology or architecture: those belong to later stages. Name the question ("materiały z różnych rękodzieł opisuje się inaczej"), not the answer.
 3. The process in one line: "Pracujemy etapami: setup, UX, UI, kod, przekazanie. Po każdej fazie jest przegląd i Twoje „tak”."
-4. The numbered question list in two blocks. Each question is a full sentence about this project. Where the description already suggests an answer, add "Zakładam: …". Drop a question the description fully answers and say so in one line. You may add up to 2 questions specific to this product (at most 8 in total).
+4. The numbered question list in two blocks. Each question is a full sentence about this project. Where the description already suggests an answer, add "Zakładam: …" that only restates what the person wrote; never assume scope, a first version or a cut they did not name (if the description is silent, ask without "Zakładam"). Drop a question the description fully answers and say so in one line. You may add up to 2 questions specific to this product (at most 8 in total).
 5. "Możesz odpowiadać po kolei albo hurtem, numerami. 'Nie wiem' też jest odpowiedzią."
 6. "Na końcu pokażę komendy, których możesz używać."
 7. End with "Zaczynamy?"
@@ -55,18 +55,20 @@ Right after a "yes" to a tool, test it with a real read (directly where the tool
 
 | Tool | Test |
 | --- | --- |
-| Figma | See "Figma step". With a file: read the account and the file metadata; check whether fills and spacing are bound to variables; ask which Figma plan and seat they have, because they set how often Claude can read Figma and whether it can write outside drafts. |
+| Figma | See "Figma step". |
 | GitHub | See "GitHub step". |
 | Folder on their computer | List the folder. Write nothing until the setup is approved. |
 | Drive, Notion, other connectors | Find one named file. |
 | Xcode, build, tests (iOS) | An iPhone app needs Xcode on a Mac; cloud threads have no Xcode. Establish where builds run (w wątkach: a thread on their Mac via Remote Control; w jednej sesji: their Mac, if Claude Code runs there), record it in `CLAUDE.md`, and send build tasks only there. |
 
-**Figma step** (propose first, act only after "tak"):
+**Figma step** (check, propose, and create nothing before "tak"):
 
-1. Check which account is signed in and which plan and seat. If Figma is not connected, explain in one sentence what connecting gives and offer the connector card; continue the interview meanwhile.
-2. If the person gave a link, open its metadata and say which account sees it.
-3. If there is no file yet, propose the file name, where it goes, and the pages: `Cover`, `Research`, `IA`, `Flow`, `Wireframes`, `UI`, `Komponenty`, `Archiwum`. No `Inspiracje` page: `design-ui` adds it only if the person chooses screenshots. Ask: „Zakładam?”
-4. After "tak", create the file, give the link, and write it into `BRIEF.md` as a source. If you cannot create it, say so plainly and give numbered steps, then ask for the link.
+1. **Connection.** Check that the Figma connector works with a real read (the account tool, for example `whoami`). If Figma is not connected, explain in one sentence what connecting gives and offer the connector card; continue the interview meanwhile.
+2. **Account, plan and seat.** Report what the read shows: the signed-in account, each team or organisation plan it belongs to, and the seat on it (full or Dev or view). Say what that means here: a view-only or Dev seat cannot edit; a Starter (free) team has a limit on team files and projects, so ask the person to confirm there is room (you cannot see the file count). Never call a plan paid or free without the read.
+3. **Where the file goes.** Never in Drafts by default. Propose the team (plan) and a project in it. You cannot list or create Figma projects, so ask: "Wklej link do projektu w tym zespole (Figma > zespół > projekt > Copy link) albo napisz, jak go nazwać: założysz go w Figmie, a ja wstawię tam plik." Drafts only if the person asks for them.
+4. **One proposal,** in a single message: team and project, file name (`<Produkt> – design`), and the pages with one line each: `Cover`, `Research`, `IA`, `Flow`, `Wireframes`, `UI`, `Komponenty`, `Archiwum`, plus `Inspiracje` (for the visual direction, filled by the person; leave it out if they say so). Ask: "Zakładam tak?"
+5. **After "tak" only:** create the file in that project (the create tool with the plan key and the project id from the link), add the pages in that order, give the link, and propose it for `BRIEF.md` as a source. If a step fails (no edit rights, file limit), say so plainly, change nothing else, and give numbered steps for doing it by hand.
+6. **The person already has a file:** open its metadata, say which account and team see it, check whether fills and spacing are bound to variables, and propose only the missing pages; add them after "tak".
 
 **GitHub step** (propose first, act only after "tak"):
 

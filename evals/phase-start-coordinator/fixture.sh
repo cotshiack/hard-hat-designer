@@ -3,7 +3,7 @@
 set -euo pipefail
 mkdir -p docs/project
 cat > CLAUDE.md <<'MD'
-skill: design-project-coordinator 0.17.0
+skill: design-project-coordinator 0.18.0
 
 # Przepiśnik (iOS)
 

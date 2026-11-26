@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.3 – 2026-11-26
+
+From Paweł's first test on his own project:
+- Plan first, then act: after any answer or brief, a short numbered plan and "Robię tak?" before anything is created or changed; reading needs no plan. All roles follow it.
+- Figma setup: check the connection, report the account, plans and seats, put the file in a team project instead of Drafts (the person gives the project link), propose name and pages in one message, create only after "tak".
+- Visual direction: the UI role recommends an Inspiracje page with sections the person fills in, then follows another road if the person prefers, and switches when they change their mind.
+- The rule above all, in every skill, the hook and CLAUDE.md: talk, plan, act only after "tak". Nothing is created or changed on Claude's own initiative. Setup "Zakładam" only restates what the person wrote.
+
 ## 0.6.2 – 2026-11-26
 
 - One announcement: nothing is written before "Używam Hard Hat…"; a new product with "pomiń setup" is announced and then follows rule 13 (the 0.6.1 sentence contradicted this).

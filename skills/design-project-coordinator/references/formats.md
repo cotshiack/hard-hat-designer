@@ -9,12 +9,14 @@ Rola: design-ux (faza UX, etapy 1–4)
 Model: <alias i wysiłek z tabeli „Model choice”, np. sonnet, medium; dla etapu 5c: fable lub opus, high>
 Przeczytaj najpierw: CLAUDE.md, docs/project/STATE.md, docs/project/BRIEF.md
 Wejście: <co jest gotowe i gdzie, blok „Dla następnej roli” z poprzedniej fazy>
-Cel: <jedno zdanie>
+Cel: <jedno zdanie; dla fazy UI: najpierw ustalić kierunek wizualny (zalecana strona Inspiracje), warianty dopiero potem>
 Gotowe, gdy: <kryteria z PLAN.md>
 Kontrole: <z CLAUDE.md i z bramki tej fazy>
 Nie zmieniaj bez decyzji: <lista>
 Pliki projektu: piszesz tylko swoją sekcję STATE.md; zmiany innych plików jako „Propozycje zmian”.
 ```
+
+The plan shown with the brief covers only the phase start and the role's first step. Each later step gets its own plan and its own "tak".
 
 ## Step report (end of every step, also in your section of STATE.md)
 
