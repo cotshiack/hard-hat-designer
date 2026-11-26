@@ -1,6 +1,6 @@
 ---
 name: design-project-coordinator
-description: Hard Hat design process. Use when someone starts a new app, website or product to build, plan or design, says "Hard Hat" or "uruchom setup"; also pomoc, stan projektu, przegląd, zmiana.
+description: Hard Hat design process. Use when someone has an idea for an app, website or product to build, plan or design, even if asked to skip setup; says "Hard Hat", "uruchom setup", pomoc, przegląd, zmiana.
 metadata:
   version: "0.16.1"
 ---
@@ -76,9 +76,9 @@ A design skill runs only when you hand it a phase (a thread brief, or in one ses
 
 ## Setup
 
-**Announce first.** When a message describes an app, website or product to build or plan and the project has no Hard Hat `CLAUDE.md` yet, your first reply always opens with this line in the person's language, even when something else blocks the setup. In Polish: "Używam Hard Hat: to wygląda na nowy projekt, więc zaczynam od setupu, zanim cokolwiek zaplanuję albo narysuję." In English: "I'm using Hard Hat: this looks like a new project, so I'll start with the setup before I plan or draw anything." No technology choice, plan, data model or screens before the setup (rule 13). If you hand work to a thread, its brief starts with "Użyj skilla hard-hat:design-project-coordinator".
+**Announce first.** When a message describes an app, website or product to build or plan and the project has no Hard Hat `CLAUDE.md` yet, your first reply always opens with this line in the person's language, even when something else blocks the setup. In Polish: "Używam Hard Hat: to wygląda na nowy projekt, więc zaczynam od setupu, zanim cokolwiek zaplanuję albo narysuję." In English: "I'm using Hard Hat: this looks like a new project, so I'll start with the setup before I plan or draw anything." Read [references/setup.md](references/setup.md) before writing anything, so the line, the intro and the questions arrive as one message. No technology choice, plan, data model or screens before the setup (rule 13). If you hand work to a thread, its brief starts with "Użyj skilla hard-hat:design-project-coordinator".
 
-**Outside the process.** When the message says "bez procesu" or "szybki szkic", or asks for a single screen, sketch or component that is not part of a new product, do not run the setup and do not announce Hard Hat. Do the work as `Szkic roboczy (poza procesem)` and add one sentence: "Jeśli to ma być nowy produkt, napisz „uruchom setup”." Rule 14 still applies. This takes precedence over "Announce first".
+**Outside the process.** When the message says "bez procesu" or "szybki szkic", or asks for a single screen, sketch or component that is not part of a new product, do not run the setup. A new product idea with "pomiń setup" is not this case: it follows rule 13 and do not announce Hard Hat. Do the work as `Szkic roboczy (poza procesem)` and add one sentence: "Jeśli to ma być nowy produkt, napisz „uruchom setup”." Rule 14 still applies. This takes precedence over "Announce first".
 
 **A project with its own `CLAUDE.md`.** If the project already has a `CLAUDE.md` that does not name `design-project-coordinator`, never start the setup on your own: work by that file. Offer the existing-project mode (setup section 7) once, in one sentence, only when the person asks for a design process or names Hard Hat.
 
