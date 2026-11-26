@@ -6,7 +6,7 @@ file="$dir/CLAUDE.md"
 
 if [ ! -f "$file" ]; then
   cat <<'NOTE'
-Hard Hat plugin is installed and this project has no CLAUDE.md. If the person describes a new app, website or product to build, plan or design, call the `hard-hat:design-project-coordinator` skill first and write nothing before it: its reply opens with the "Używam Hard Hat…" line, once, and runs the setup before any technology choice, plan, data model, screens or code. If the message says "bez procesu" or "szybki szkic", do the work without setup, labelled "Szkic roboczy (poza procesem)". For any other work, ignore this note.
+Hard Hat plugin is installed and this project has no CLAUDE.md. If the person describes a new app, website or product to build, plan or design, call the `hard-hat:design-project-coordinator` skill first and write nothing before it: its reply opens with the "Używam Hard Hat…" line, once, and runs the setup before any technology choice, plan, data model, screens or code. If the message says "bez procesu" or "szybki szkic", do the work without setup, labelled "Szkic roboczy (poza procesem)", and end with one sentence: "Jeśli to ma być nowy produkt, napisz „uruchom setup”." For any other work, ignore this note.
 NOTE
 elif grep -q "design-project-coordinator" "$file" 2>/dev/null; then
   cat <<'NOTE'
