@@ -101,6 +101,13 @@ for md in sorted(list(ROOT.glob("skills/**/*.md")) + list(ROOT.glob("agents/*.md
         if value != rule_count:
             errors.append(f"{md.relative_to(ROOT)}: names {n} rules, the coordinator has {rule_count}")
 
+# The install section must not describe the old menu alone.
+install = readme.split("## Install", 1)[1].split("\n## ", 1)[0] if "## Install" in readme else ""
+if not install:
+    errors.append("README.md: no Install section")
+elif "Customize >" in install and "Plugins**" not in install:
+    errors.append("README.md: Install names only the old Customize menu")
+
 # Relative links inside the plugin must resolve.
 for md in sorted(ROOT.glob("**/*.md")):
     if any(p in md.parts for p in (".git", "results", "dist")):
