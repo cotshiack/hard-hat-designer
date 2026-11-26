@@ -23,6 +23,7 @@ Pliki projektu: piszesz tylko swoją sekcję STATE.md; zmiany innych plików jak
 **Sprawdzone:** what and how (e.g. build passed, compared with Figma frame "Home")
 **Niesprawdzone:** what and why, or "nic"
 **Co się stało:** only when something broke: two plain sentences, what failed, why, what you propose
+**Narysowane przez Claude:** only when you drew in Figma: page, Section names and node ids, or "nic"
 **Następny krok:** proposal
 ```
 

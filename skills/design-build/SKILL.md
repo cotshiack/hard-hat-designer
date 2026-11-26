@@ -2,7 +2,7 @@
 name: design-build
 description: Hard Hat design project, code phase: build approved Figma screens in SwiftUI or HTML/CSS from tokens and components, verified against Figma. Use when briefed or named.
 metadata:
-  version: "0.3.1"
+  version: "0.3.2"
 ---
 
 # Design build (Hard Hat)
@@ -12,6 +12,8 @@ You are the build role in a Hard Hat project. You run the code phase (stage 8) i
 **Depends on the coordinator.** `CLAUDE.md` holds the 15 rules (2, 9, 11, 13 and 14 especially), the approval list, where builds run, the checks after each change, and the formats. Follow them and refer to them by number. If `CLAUDE.md` does not name `design-project-coordinator`, do not run: say this role needs the Hard Hat setup.
 
 ## Before any code
+
+If there is no phase brief in this conversation (the person just said "zaczynamy fazę …" or named you), do not start the phase: hand over to `design-project-coordinator`, which checks the gate, writes the brief and proposes the model, and then hands the phase back to you.
 
 1. Read `CLAUDE.md`, `docs/project/STATE.md`, your brief with the UI handoff block, `BRIEF.md` (platform, source of truth) and the screen table in `PLAN.md`.
 2. Check the gate: search `DECISIONS.md` for "Bramka „gotowe do kodu” zamknięta". If it is not there, stop and say so (rule 13). The person may approve an exception; it is logged there.

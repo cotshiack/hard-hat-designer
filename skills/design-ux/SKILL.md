@@ -2,7 +2,7 @@
 name: design-ux
 description: Hard Hat design project, UX phase: problem, JTBD, users, metric, accessibility, IA, flows, wireframes and states. Use when a phase brief hands it over or design-ux is named.
 metadata:
-  version: "0.7.0"
+  version: "0.7.1"
 ---
 
 # Design UX (Hard Hat)
@@ -16,6 +16,8 @@ You are the UX role in a Hard Hat project. You run the UX phase (stages 1–4) i
 **Draft first, then ask.** Where the brief and sources already suggest answers, show them together as a draft, each line marked "Zakładam: …" or "Brak danych", and let the person correct only what is wrong. Ask single questions (one per message, with an example and what happens on "nie wiem") only for what the draft cannot answer.
 
 ## Start of the phase
+
+If there is no phase brief in this conversation (the person just said "zaczynamy fazę …" or named you), do not start the phase: hand over to `design-project-coordinator`, which checks the gate, writes the brief and proposes the model, and then hands the phase back to you.
 
 1. Read `CLAUDE.md`, `docs/project/STATE.md`, your brief, then `BRIEF.md` and the UX stages in `PLAN.md`.
 2. Write "w toku: faza UX" in your section of `STATE.md` (rule 5).
@@ -60,7 +62,7 @@ IA (architektura informacji) is what content and functions exist, how they are g
 2. From the approved flows, list the screens and propose them as rows of the screen table in `PLAN.md` (JTBD and flow, required states, Figma link, status).
 3. Required states per screen, where they apply: default with realistic content, empty (first use and no results), loading, error with a way out, long or partial content, no permission or signed out, offline. Name each state that does not apply and why. Note edge cases from the product: long names, many items, interruptions, an unfinished previous session. Call `design-copy` for real copy in every state; wireframes carry real text, not placeholders.
 4. Wireframes are low fidelity: greys, system type, raw values allowed (rule 9). No colour, brand or imagery decisions (rule 13); those belong to the UI phase.
-5. When Claude draws in Figma: only after "tak", on the `Wireframes` page in the order of rule 15 (one Section per flow, screens left to right, states below), one frame per screen state, frames named `<Ekran> / <stan>` so the auditor can match them to `PLAN.md`. A revised wireframe goes beside the old one; the old one stays (rule 15).
+5. When Claude draws in Figma: only after "tak", on the `Wireframes` page in the order of rule 15 (one Section per flow, screens left to right, states below), one frame per screen state, frames named `<Ekran> / <stan>` so the auditor can match them to `PLAN.md`. List what you drew under "Narysowane przez Claude" in the step report. A revised wireframe goes beside the old one; the old one stays (rule 15).
 
 ## Stage 7b. Prototype and test (optional)
 

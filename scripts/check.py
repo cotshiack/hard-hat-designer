@@ -125,6 +125,18 @@ for md in sorted(ROOT.glob("skills/*/**/*.md")):
     for path in re.findall(r"`(skills/[\w-]+/[^`]+)`", md.read_text(encoding="utf-8")):
         errors.append(f"{md.relative_to(ROOT)}: plugin path `{path}` will not resolve from the project folder")
 
+# The coordinator version named in the status agent and the auditor matches the coordinator.
+coord_version = re.search(r'^\s+version:\s*"?([^"\n]+)"?', coordinator, re.M).group(1)
+for rel in ("agents/design-status.md", "skills/design-audit/SKILL.md"):
+    for stated in re.findall(r"current coordinator version(?: is|,) ([\d.]+)", (ROOT / rel).read_text(encoding="utf-8"), re.I):
+        if stated.rstrip(".") != coord_version:
+            errors.append(f"{rel}: names coordinator {stated}, the coordinator is {coord_version}")
+
+# The changelog has an entry for this version.
+changelog = ROOT / "CHANGELOG.md"
+if not changelog.exists() or f"## {version}" not in changelog.read_text(encoding="utf-8"):
+    errors.append(f"CHANGELOG.md: no entry '## {version}'")
+
 # Relative links inside the plugin must resolve.
 for md in sorted(ROOT.glob("**/*.md")):
     if any(p in md.parts for p in (".git", "results", "dist")):

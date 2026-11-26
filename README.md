@@ -6,15 +6,15 @@ A Claude plugin that guides a product designer and Claude through the full desig
 
 | Part | Type | Version | State |
 | --- | --- | --- | --- |
-| `design-project-coordinator` | skill | 0.16.1 | Draft: announce line in the person's language, compact rules in CLAUDE.md, motion line in the handoff, Cowork mode and a clear answer for chat without a folder, drawing default set once in setup, optional stage 7b (test with people), narrower trigger, "bez procesu" escape, respects an existing CLAUDE.md, two working modes, model choice per task, procedures (zmiana, dodaj ekran, cofnij) in `references/`, how much to explain asked in setup, colleague tone, stage map, gates recorded in DECISIONS.md, zmiana and cofnij, existing-product path |
-| `design-ux` | skill | 0.7.0 | Draft: UX phase with a draft-first start, follows the drawing default, stage 7b prototype and test script, IA, flows, wireframes, checking the designer's frames |
-| `design-ui` | skill | 0.6.2 | Draft: follows the drawing default, creative method in `references/` (mode, quality bar, inventory and the rut, idea sentence, plan before drawing, three variants with a dealt bold one, dated tells list, measured Figma scan, steering words), kit and technology as one decision |
-| `design-build` | skill | 0.3.1 | Draft: motion from the handoff, SwiftUI or HTML/CSS, tokens first, verified against Figma |
+| `design-project-coordinator` | skill | 0.17.0 | Draft: every phase starts through the coordinator, one announcement, Claude's frames listed for the audit, stage 7b placed after hi-fi, announce line in the person's language, compact rules in CLAUDE.md, motion line in the handoff, Cowork mode and a clear answer for chat without a folder, drawing default set once in setup, optional stage 7b (test with people), narrower trigger, "bez procesu" escape, respects an existing CLAUDE.md, two working modes, model choice per task, procedures (zmiana, dodaj ekran, cofnij) in `references/`, how much to explain asked in setup, colleague tone, stage map, gates recorded in DECISIONS.md, zmiana and cofnij, existing-product path |
+| `design-ux` | skill | 0.7.1 | Draft: UX phase with a draft-first start, follows the drawing default, stage 7b prototype and test script, IA, flows, wireframes, checking the designer's frames |
+| `design-ui` | skill | 0.6.3 | Draft: follows the drawing default, creative method in `references/` (mode, quality bar, inventory and the rut, idea sentence, plan before drawing, three variants with a dealt bold one, dated tells list, measured Figma scan, steering words), kit and technology as one decision |
+| `design-build` | skill | 0.3.2 | Draft: motion from the handoff, SwiftUI or HTML/CSS, tokens first, verified against Figma |
 | `design-copy` | skill | 0.2.0 | Draft: interface text support role (voice, glossary, state copy, strings, plurals, accessibility labels), dated list of copy that reads as generated |
-| `design-audit` | skill | 0.4.0 | Draft: the review method, own copy of the tells list, Figma order checked only for Claude's frames, one source for both auditor forms, copy checks |
+| `design-audit` | skill | 0.5.0 | Draft: rule 15 on Claude's listed frames, unknown authorship asked, version check, the review method, own copy of the tells list, Figma order checked only for Claude's frames, one source for both auditor forms, copy checks |
 | `design-auditor` | subagent | 0.2.4 | Draft: runs design-audit in Claude Code on `sonnet`, medium effort, Figma write tools blocked |
-| `design-status` | subagent | 0.1.0 | Draft: answers "stan projektu" in Claude Code on `haiku`, read only |
-| `hooks` | hook | 0.2.0 | Draft: SessionStart note; setup only for a project without CLAUDE.md |
+| `design-status` | subagent | 0.1.1 | Draft: answers "stan projektu" in Claude Code and Cowork on `haiku`, read only, flags an outdated CLAUDE.md |
+| `hooks` | hook | 0.3.0 | Draft: SessionStart script that prints only the note for this project (no CLAUDE.md, Hard Hat project, other CLAUDE.md) |
 
 ## Install
 
@@ -40,10 +40,14 @@ A private repository needs access for Claude's GitHub app; the help pages do not
 
 | Part | Claude Code | Cowork | Chat |
 | --- | --- | --- | --- |
-| Skills (all six) | yes | yes | yes (one help page says plugins are not used in chat; to be confirmed) |
+| Skills (all six) | yes | yes | yes |
 | Hook (SessionStart) | yes | yes | no, shown greyed out |
 | Subagents `design-auditor`, `design-status` | yes | yes | no; the coordinator runs the review as a separate conversation |
 | Project files (`CLAUDE.md`, `docs/project/`) | the repo or folder | the connected folder | no fixed place; Hard Hat asks you to move to Claude Code or Cowork |
+
+## Changes
+
+See [CHANGELOG.md](CHANGELOG.md).
 
 ## Plan
 
@@ -53,7 +57,7 @@ The architecture plan (in Polish) is a Claude Doc: https://claude.ai/artifact/A1
 
 - `.claude-plugin/plugin.json` – plugin manifest
 - `skills/<name>/SKILL.md` – one folder per skill
-- `hooks/` – SessionStart note that points new app, site or product work to the coordinator
+- `hooks/` – SessionStart script (`session-start.sh`) that prints the note for this project
 - `agents/design-auditor.md` – read-only reviewer subagent
 - `agents/design-status.md` – read-only status subagent
 - `evals/` – behaviour tests (`claude plugin eval`)

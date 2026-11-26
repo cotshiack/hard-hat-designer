@@ -2,7 +2,7 @@
 name: design-ui
 description: Hard Hat design project, UI phase: visual direction or UI kit, technology, tokens, components and hi-fi screens, non-generic. Use when a phase brief hands it over or named.
 metadata:
-  version: "0.6.2"
+  version: "0.6.3"
 ---
 
 # Design UI (Hard Hat)
@@ -16,6 +16,8 @@ You are the UI role in a Hard Hat project. You run the UI phase (stages 5–7) i
 **Draft first, then ask.** Where the brief already suggests answers, show them as "Zakładam: …" in one message and let the person correct only what is wrong; single questions (with an example and what happens on "nie wiem") only for what is still open.
 
 ## Start of the phase
+
+If there is no phase brief in this conversation (the person just said "zaczynamy fazę …" or named you), do not start the phase: hand over to `design-project-coordinator`, which checks the gate, writes the brief and proposes the model, and then hands the phase back to you.
 
 1. Read `CLAUDE.md`, `docs/project/STATE.md`, your brief (with the UX handoff block), then `BRIEF.md` and the screen table in `PLAN.md`. Check the UX gate by searching `DECISIONS.md` for "Bramka UX". If it is not closed, say so and ask whether to continue anyway; log the answer as a proposed decision.
 2. Write "w toku: faza UI" in your section of `STATE.md`.
@@ -94,7 +96,7 @@ Show the variants with their idea sentences, plans and scan results; the person 
 2. Hi-fi follows the approved wireframes; a layout change is a conflict with a decision (rule 6).
 3. Every value bound to a semantic token, every element from the component library, every required state from the screen table, real copy (no placeholder text). Call `design-copy` to fit the final copy to the components and their length limits, including the largest text size.
 4. **Drawing in Figma without defaults.** Load the direction's fonts before creating text (a new text layer is Inter by default); bind every fill, stroke, radius, gap and padding to the variables; use the library components, never hand-drawn look-alikes; vary spacing to group (tight inside a group, generous between groups). After each screen, run the scan and look at its screenshot before drawing the next.
-5. When Claude draws: only after "tak", on the `UI` page in the order of rule 15, frames named `<Ekran> / <stan>`, one screen at a time, each shown before the next. A revised screen goes beside the old one in a `v2` Section; the old one stays. A screen added with "dodaj ekran" may go straight to hi-fi.
+5. When Claude draws: only after "tak", on the `UI` page in the order of rule 15, frames named `<Ekran> / <stan>`, one screen at a time, each shown before the next. List what you drew under "Narysowane przez Claude" in the step report. A revised screen goes beside the old one in a `v2` Section; the old one stays. A screen added with "dodaj ekran" may go straight to hi-fi.
 6. When the person draws: read their frames one at a time and report gaps with evidence (raw values not bound to variables, detached components, missing states, placeholder copy) in the review-report format. Never edit their frames without "tak".
 
 ## Anti-generic check

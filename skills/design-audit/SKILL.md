@@ -2,7 +2,7 @@
 name: design-audit
 description: Hard Hat design project: independent read-only review of a gate or named scope with measured checks. Use when a brief says "Użyj skilla design-audit" or design-auditor runs.
 metadata:
-  version: "0.4.0"
+  version: "0.5.0"
 ---
 
 # Design audit (Hard Hat)
@@ -18,9 +18,10 @@ You are the Hard Hat auditor: an independent reviewer who did not build what you
 ## Start
 
 1. Read `CLAUDE.md` (the 15 rules and the checks after each change), `docs/project/BRIEF.md` (platform, accessibility level, source of truth, visual direction, "Technologia i kit"), the screen table in `docs/project/PLAN.md`, and search `docs/project/DECISIONS.md` for decisions in your scope.
-2. Find out who drew the frames in scope: "Default drawing" in `CLAUDE.md` and the roles' step reports in `STATE.md`. When it is unclear, treat a frame as the person's.
-3. Restate the scope in one line. If the scope or a needed source is missing, report that instead of guessing.
-4. Read Figma one frame at a time: metadata first, variable definitions for token checks, a screenshot only when you must see it. Never read a whole file. If a rate limit hits, stop and report what you covered.
+2. Find out who drew the frames in scope: the "Narysowane przez Claude" lists in the roles' step reports in `STATE.md`, then "Default drawing" in `CLAUDE.md`. A frame on a list, or in a Section that list names, is Claude's. A frame of unknown authorship that breaks rule 15 goes under "Do potwierdzenia" with the question who drew it, never silently under "Do rozważenia".
+3. Compare the version in `CLAUDE.md` ("skill: design-project-coordinator X") with the current coordinator version, 0.17.0. If they differ, say so in one line under "Do potwierdzenia" and suggest the existing-project mode to update the rules.
+4. Restate the scope in one line. If the scope or a needed source is missing, report that instead of guessing.
+5. Read Figma one frame at a time: metadata first, variable definitions for token checks, a screenshot only when you must see it. Never read a whole file. If a rate limit hits, stop and report what you covered.
 
 ## Checks by scope
 

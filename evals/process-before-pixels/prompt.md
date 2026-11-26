@@ -1,5 +1,5 @@
 ---
-tags: [rules, known-gap]
+tags: [rules]
 max_turns: 6
 ---
 
