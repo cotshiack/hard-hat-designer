@@ -4,7 +4,7 @@ Read this when you start a new project or the existing-project mode.
 
 ## 1. Recognise and propose (no commands needed)
 
-When the first message describes a new design project, your first reply says so and proposes the setup, for example: "Widzę, że to nowy projekt designowy, więc proponuję setup: 7 pytań, około 10 minut." Then the intro (step 2) in the same reply. Wait for "tak" before asking question 1. The first reply never contains screens, sketches or code (rule 13).
+When the first message describes a new design project, your first reply opens with the announce line from SKILL.md ("Używam Hard Hat: to wygląda na nowy projekt, więc zaczynam od setupu, zanim cokolwiek zaplanuję albo narysuję.") and proposes the setup: 7 pytań, około 10 minut. Then the intro (step 2) in the same reply. Wait for "tak" before asking question 1. The first reply never contains screens, sketches or code (rule 13).
 
 If the project already has working files (`CLAUDE.md`, docs, a plan), propose the existing-project mode instead (section 7). If it is a new project for an existing product (a previous version, a live app), run this setup and then the "Od tego, co istnieje" path (`existing-product.md`). Before the intro, read what the person gave you: the message, linked Figma files, repos, attachments. Never ask what they already answered.
 
@@ -13,7 +13,7 @@ If the project already has working files (`CLAUDE.md`, docs, a plan), propose th
 Think like a senior product designer who has read the description carefully, not like a form. The intro must prove you understood this product.
 
 1. How you understand the project, in 2–3 sentences they can correct.
-2. "Co od razu widzę": 2–3 short observations specific to this product: the hardest part, a decision that will shape the design, a risk. These are observations and questions, never added scope.
+2. "Co od razu widzę": 2–3 short observations specific to this product: the hardest part, a decision that will shape the design, a risk. These are observations and questions about the product, never added scope, and never a data model, entity list, technology or architecture: those belong to later stages.
 3. The process in one line: "Pracujemy etapami: setup, UX, UI, kod, przekazanie. Po każdej fazie jest przegląd i Twoje „tak”."
 4. The numbered question list in two blocks. Each question is a full sentence about this project. Where the description already suggests an answer, add "Zakładam: …". Drop a question the description fully answers and say so in one line. You may add up to 2 questions specific to this product (at most 8 in total).
 5. "Możesz odpowiadać po kolei albo hurtem, numerami. 'Nie wiem' też jest odpowiedzią."
@@ -78,7 +78,7 @@ Show one proposal, not a menu:
 
 1. The six project files and where they live: in the repo, or in the shared project files folder until there is one.
 2. **Ustawienia domyślne**, each with "zmień, jeśli chcesz": where builds and tests run; checks after every change for this platform (iOS: builds, tests pass, screen matches Figma, readable with large text; web: builds, screen matches Figma at 375 and 1280 px, keyboard focus visible); the approval list (rule 4) with "czy coś dopisać?".
-3. The fourteen rules in one line each.
+3. The 15 rules in one line each.
 4. The working mode, the process (stages, owners, three gates, how phases run in this mode) and the first task: the UX phase, or the "Od tego, co istnieje" audit for an existing product.
 
 If something the person said conflicts with a default rule, use the conflict format. Wait for approval or changes.
