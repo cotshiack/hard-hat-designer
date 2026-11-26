@@ -108,6 +108,23 @@ if not install:
 elif "Customize >" in install and "Plugins**" not in install:
     errors.append("README.md: Install names only the old Customize menu")
 
+# The auditor's copy of the tells list must match design-ui's.
+ui_tells = ROOT / "skills/design-ui/references/tells.md"
+audit_tells = ROOT / "skills/design-audit/references/tells.md"
+if ui_tells.exists() and (not audit_tells.exists() or audit_tells.read_bytes() != ui_tells.read_bytes()):
+    errors.append("skills/design-audit/references/tells.md differs from design-ui's; copy it again")
+
+# A skill links only inside its own folder (skills can be installed one by one).
+for md in sorted(ROOT.glob("skills/*/**/*.md")):
+    skill_dir = ROOT / "skills" / md.relative_to(ROOT / "skills").parts[0]
+    for target in re.findall(r"\]\(([^)#\s]+)\)", md.read_text(encoding="utf-8")):
+        if re.match(r"^[a-z]+:", target):
+            continue
+        if skill_dir.resolve() not in (md.parent / target).resolve().parents:
+            errors.append(f"{md.relative_to(ROOT)}: link {target} leaves the skill folder")
+    for path in re.findall(r"`(skills/[\w-]+/[^`]+)`", md.read_text(encoding="utf-8")):
+        errors.append(f"{md.relative_to(ROOT)}: plugin path `{path}` will not resolve from the project folder")
+
 # Relative links inside the plugin must resolve.
 for md in sorted(ROOT.glob("**/*.md")):
     if any(p in md.parts for p in (".git", "results", "dist")):

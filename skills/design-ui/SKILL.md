@@ -2,7 +2,7 @@
 name: design-ui
 description: Hard Hat design project, UI phase: visual direction or UI kit, technology, tokens, components and hi-fi screens, non-generic. Use when a phase brief hands it over or named.
 metadata:
-  version: "0.6.0"
+  version: "0.6.1"
 ---
 
 # Design UI (Hard Hat)
@@ -90,7 +90,7 @@ Show the variants with their idea sentences, plans and scan results; the person 
 
 ## Stage 7. Hi-fi screens
 
-1. Ask who draws: the person, Claude, or together (as in the UX phase).
+1. Follow "Default drawing" in `CLAUDE.md` (the person, Claude, or together) and say it in one sentence; ask only if it is missing or the person wants a change.
 2. Hi-fi follows the approved wireframes; a layout change is a conflict with a decision (rule 6).
 3. Every value bound to a semantic token, every element from the component library, every required state from the screen table, real copy (no placeholder text). Call `design-copy` to fit the final copy to the components and their length limits, including the largest text size.
 4. **Drawing in Figma without defaults.** Load the direction's fonts before creating text (a new text layer is Inter by default); bind every fill, stroke, radius, gap and padding to the variables; use the library components, never hand-drawn look-alikes; vary spacing to group (tight inside a group, generous between groups). After each screen, run the scan and look at its screenshot before drawing the next.
@@ -105,7 +105,7 @@ Check every concept and hi-fi screen against `references/tells.md` (dated; revie
 
 1. Your own pass over every screen in the table: all states exist, values are bound to variables, elements come from the library, copy is real, contrast and target sizes meet the level. Put the Figma scan result per screen in the step report; the auditor reads it there.
 2. Handoff block "Dla następnej roli" for the code phase: token names and where they live, the component list with states, the frames per screen and state, what must not change without a decision, open questions that would otherwise force a guess in code.
-3. Step report. The coordinator runs the auditor and asks the person to close the gate.
+3. Step report. The coordinator proposes stage 7b (a short test with people, optional), runs the auditor and asks the person to close the gate.
 
 ## Red flags
 

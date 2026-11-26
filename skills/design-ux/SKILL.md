@@ -2,7 +2,7 @@
 name: design-ux
 description: Hard Hat design project, UX phase: problem, JTBD, users, metric, accessibility, IA, flows, wireframes and states. Use when a phase brief hands it over or design-ux is named.
 metadata:
-  version: "0.6.0"
+  version: "0.7.0"
 ---
 
 # Design UX (Hard Hat)
@@ -43,24 +43,33 @@ Propose for `BRIEF.md`: "Problem i użytkownicy", "Miara sukcesu", "Dostępnoś�
 
 IA (architektura informacji) is what content and functions exist, how they are grouped and named, and how the person moves between them.
 
-1. Ask who draws and where, default: Claude proposes, as a tree on the Figma `IA` page; other options: the person draws, or a nested list in the conversation.
+1. Follow "Default drawing" in `CLAUDE.md` and say it in one sentence (Claude: a tree on the Figma `IA` page; the person draws; words: a nested list in the conversation). Ask only if it is missing.
 2. Build it from the JTBD: the content objects (for example "przepis", "lista zakupów"), their attributes, the top-level sections, the navigation model (iOS: tab bar, stack, sheet; web: header nav, sidebar), and the names the user sees.
 3. Check: every JTBD reachable within the navigation model; every section serves at least one JTBD; names are the user's words, not internal ones.
 4. Call `design-copy` for voice and tone and the core glossary from the IA names (proposed for `BRIEF.md` under "Słownik i ton").
 
 ## Stage 3. Flows
 
-1. Ask where flows live, default the Figma `Flow` page (or FigJam); without Figma, in the conversation, with one line per flow proposed for `BRIEF.md` under "Przepływy".
+1. Follow "Default drawing": flows on the Figma `Flow` page (or FigJam); in words or without Figma, in the conversation, with one line per flow proposed for `BRIEF.md` under "Przepływy".
 2. One flow per main JTBD, numbered P1, P2…: entry point, steps, decision points, end state, and every point where it can fail. Each failure point needs an error state in stage 4.
 3. Most important flow first; get approval; then the next.
 
 ## Stage 4. Screens and states (wireframes optional)
 
-1. Ask how screens are captured: the person draws in Figma, Claude draws in Figma, together (the person draws key screens, Claude adds the states in their style and labels them as its own), or in words only (the person describes flows and screens, you record them as the screen list with states, and no wireframes are drawn). Record the answer as a proposed decision.
+1. Follow "Default drawing" for screens: the person draws in Figma, Claude draws in Figma, together (the person draws key screens, Claude adds the states in their style and labels them as its own), or in words only (the person describes flows and screens, you record them as the screen list with states, and no wireframes are drawn). Say it in one sentence; ask only if it is missing or the person wants a change.
 2. From the approved flows, list the screens and propose them as rows of the screen table in `PLAN.md` (JTBD and flow, required states, Figma link, status).
 3. Required states per screen, where they apply: default with realistic content, empty (first use and no results), loading, error with a way out, long or partial content, no permission or signed out, offline. Name each state that does not apply and why. Note edge cases from the product: long names, many items, interruptions, an unfinished previous session. Call `design-copy` for real copy in every state; wireframes carry real text, not placeholders.
 4. Wireframes are low fidelity: greys, system type, raw values allowed (rule 9). No colour, brand or imagery decisions (rule 13); those belong to the UI phase.
 5. When Claude draws in Figma: only after "tak", on the `Wireframes` page in the order of rule 15 (one Section per flow, screens left to right, states below), one frame per screen state, frames named `<Ekran> / <stan>` so the auditor can match them to `PLAN.md`. A revised wireframe goes beside the old one; the old one stays (rule 15).
+
+## Stage 7b. Prototype and test (optional)
+
+The coordinator proposes it at the end of the UI phase and hands it to you with a brief.
+
+1. Ask what can be tested now and with whom (3–5 people is enough to find the main problems); the person recruits and runs the sessions.
+2. Prepare, after "tak": a clickable prototype in Figma from the approved hi-fi screens of the main flow, a script with 3–5 tasks taken from the JTBD (each task a situation, not an instruction like "kliknij"), what counts as success per task, and 3 short questions for the end.
+3. The person pastes notes per participant. Summarise only what the notes say: per task, how many succeeded and where they got stuck, with quotes from the notes. Never add findings, numbers or quotes that are not in the notes (rule 14).
+4. Propose each finding as a "zmiana" (a fix or a change of assumptions); the coordinator runs the procedure.
 
 ## Checking what the person drew
 

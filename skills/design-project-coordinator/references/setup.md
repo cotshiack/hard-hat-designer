@@ -33,14 +33,14 @@ Ask one question per message, numbered ("4 z 7"). Keep what each question asks a
 
 **Blok B: narzędzia**
 
-5. Czy projektujesz w Figmie? Jeśli masz już plik, wklej link (i do biblioteki komponentów, jeśli jest osobno). Jeśli nie, napisz „nie mam”: sprawdzę połączenie z Figmą i zaproponuję nowy plik. Druga sprawa: gdy projekt w Figmie i gotowa aplikacja będą się różnić, co ma być wzorcem, Figma czy kod? Jeśli nie wiesz, zaproponuję Figmę.
+5. Czy projektujesz w Figmie? Jeśli masz już plik, wklej link (i do biblioteki komponentów, jeśli jest osobno). Jeśli nie, napisz „nie mam”: sprawdzę połączenie z Figmą i zaproponuję nowy plik. Druga sprawa: gdy projekt w Figmie i gotowa aplikacja będą się różnić, co ma być wzorcem, Figma czy kod? Jeśli nie wiesz, zaproponuję Figmę. Trzecia: kto zwykle rysuje (IA, przepływy, ekrany, hi-fi): Ty, ja, razem, czy wolisz opisywać słowami? Zakładam, że rysuję ja, a Ty poprawiasz; możesz to zmienić w każdej fazie.
 6. Czy kod ma być na GitHubie (serwis, w którym przechowuje się kod i całą historię zmian)? Jeśli tak albo nie wiesz, sprawdzę, jakie konto jest podłączone, i zaproponuję nazwę repozytorium.
 
 **Blok C: współpraca**
 
 7. Jak mam z Tobą rozmawiać? Na przykład: „jestem projektantem, terminów designu nie tłumacz, techniczne (git, SwiftUI) objaśnij raz” albo „nie jestem projektantem, tłumacz wszystko”. Zakładam to, co wynika z opisu; jeśli nie wiesz, będę tłumaczyć terminy przy pierwszym użyciu.
 
-Record the answer in `CLAUDE.md` under "Working with the person": the level (designer, or not a designer) and which kinds of terms to explain.
+Record the answer in `CLAUDE.md` under "Working with the person": the level (designer, or not a designer) and which kinds of terms to explain. Record the drawing answer from question 5 there too, as "Default drawing".
 
 On "nie wiem" or an empty answer: use your proposed answer as an assumption, mark it `(założenie, niepotwierdzone)` in `BRIEF.md`, and list it under open questions in `STATE.md`. At every gate, show the unconfirmed assumptions and ask which they can confirm now.
 
