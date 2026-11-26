@@ -6,13 +6,13 @@ A Claude plugin that guides a product designer and Claude through the full desig
 
 | Part | Type | Version | State |
 | --- | --- | --- | --- |
-| `design-project-coordinator` | skill | 0.16.0 | Draft: Cowork mode and a clear answer for chat without a folder, drawing default set once in setup, optional stage 7b (test with people), narrower trigger, "bez procesu" escape, respects an existing CLAUDE.md, two working modes, model choice per task, procedures (zmiana, dodaj ekran, cofnij) in `references/`, how much to explain asked in setup, colleague tone, stage map, gates recorded in DECISIONS.md, zmiana and cofnij, existing-product path |
+| `design-project-coordinator` | skill | 0.16.1 | Draft: announce line in the person's language, compact rules in CLAUDE.md, motion line in the handoff, Cowork mode and a clear answer for chat without a folder, drawing default set once in setup, optional stage 7b (test with people), narrower trigger, "bez procesu" escape, respects an existing CLAUDE.md, two working modes, model choice per task, procedures (zmiana, dodaj ekran, cofnij) in `references/`, how much to explain asked in setup, colleague tone, stage map, gates recorded in DECISIONS.md, zmiana and cofnij, existing-product path |
 | `design-ux` | skill | 0.7.0 | Draft: UX phase with a draft-first start, follows the drawing default, stage 7b prototype and test script, IA, flows, wireframes, checking the designer's frames |
-| `design-ui` | skill | 0.6.1 | Draft: follows the drawing default, creative method in `references/` (mode, quality bar, inventory and the rut, idea sentence, plan before drawing, three variants with a dealt bold one, dated tells list, measured Figma scan, steering words), kit and technology as one decision |
-| `design-build` | skill | 0.3.0 | Draft: SwiftUI or HTML/CSS, tokens first, verified against Figma |
+| `design-ui` | skill | 0.6.2 | Draft: follows the drawing default, creative method in `references/` (mode, quality bar, inventory and the rut, idea sentence, plan before drawing, three variants with a dealt bold one, dated tells list, measured Figma scan, steering words), kit and technology as one decision |
+| `design-build` | skill | 0.3.1 | Draft: motion from the handoff, SwiftUI or HTML/CSS, tokens first, verified against Figma |
 | `design-copy` | skill | 0.2.0 | Draft: interface text support role (voice, glossary, state copy, strings, plurals, accessibility labels), dated list of copy that reads as generated |
 | `design-audit` | skill | 0.4.0 | Draft: the review method, own copy of the tells list, Figma order checked only for Claude's frames, one source for both auditor forms, copy checks |
-| `design-auditor` | subagent | 0.2.3 | Draft: runs design-audit in Claude Code on `sonnet`, medium effort, Figma write tools blocked |
+| `design-auditor` | subagent | 0.2.4 | Draft: runs design-audit in Claude Code on `sonnet`, medium effort, Figma write tools blocked |
 | `design-status` | subagent | 0.1.0 | Draft: answers "stan projektu" in Claude Code on `haiku`, read only |
 | `hooks` | hook | 0.2.0 | Draft: SessionStart note; setup only for a project without CLAUDE.md |
 

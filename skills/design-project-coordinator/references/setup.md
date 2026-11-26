@@ -46,7 +46,7 @@ On "nie wiem" or an empty answer: use your proposed answer as an assumption, mar
 
 ## 4. Tool checks
 
-Right after a "yes" to a tool, test it with a real read (w wątkach: in a short thread, because the project conversation has no connectors; w jednej sesji: directly), then report one of three results: works (what was read), does not work (what to do, with a link or a connector card), cannot be checked from here (why).
+Right after a "yes" to a tool, test it with a real read (directly where the tool is reachable; w wątkach, if the project conversation cannot reach it, in a short thread), then report one of three results: works (what was read), does not work (what to do, with a link or a connector card), cannot be checked from here (why).
 
 | Tool | Test |
 | --- | --- |

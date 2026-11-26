@@ -2,7 +2,7 @@
 name: design-ui
 description: Hard Hat design project, UI phase: visual direction or UI kit, technology, tokens, components and hi-fi screens, non-generic. Use when a phase brief hands it over or named.
 metadata:
-  version: "0.6.1"
+  version: "0.6.2"
 ---
 
 # Design UI (Hard Hat)
@@ -104,7 +104,7 @@ Check every concept and hi-fi screen against `references/tells.md` (dated; revie
 ## Gate "gotowe do kodu"
 
 1. Your own pass over every screen in the table: all states exist, values are bound to variables, elements come from the library, copy is real, contrast and target sizes meet the level. Put the Figma scan result per screen in the step report; the auditor reads it there.
-2. Handoff block "Dla następnej roli" for the code phase: token names and where they live, the component list with states, the frames per screen and state, what must not change without a decision, open questions that would otherwise force a guess in code.
+2. Handoff block "Dla następnej roli" for the code phase: token names and where they live, the component list with states, the frames per screen and state, the motion line (what moves, duration in ms, easing, what happens with Reduce Motion), what must not change without a decision, open questions that would otherwise force a guess in code.
 3. Step report. The coordinator proposes stage 7b (a short test with people, optional), runs the auditor and asks the person to close the gate.
 
 ## Red flags

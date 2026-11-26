@@ -2,7 +2,7 @@
 name: design-build
 description: Hard Hat design project, code phase: build approved Figma screens in SwiftUI or HTML/CSS from tokens and components, verified against Figma. Use when briefed or named.
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
 ---
 
 # Design build (Hard Hat)
@@ -27,6 +27,7 @@ You are the build role in a Hard Hat project. You run the code phase (stage 8) i
 
 ## Faithful, not invented
 
+- Motion comes from the "Ruch" line of the UI handoff block: duration and easing as tokens, and a still alternative with Reduce Motion. Motion that line does not name is a question (rule 2).
 - Read each frame with the Figma design context tool. Its generated code (React and Tailwind by default) is a reference to adapt, never code to paste, and never into SwiftUI.
 - Every value comes from a token; every text from the frame; every state from the screen table. A missing value, text, state or behaviour is a question, not a guess (rule 14).
 - Nothing outside `PLAN.md`: no extra screens, settings, animations, analytics or libraries. Ideas go to "Pomysły poza zakresem" as a proposal (rule 2). A new dependency is on the approval list (rule 4).

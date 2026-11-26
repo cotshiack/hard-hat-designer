@@ -32,6 +32,7 @@ Pliki projektu: piszesz tylko swoją sekcję STATE.md; zmiany innych plików jak
 **Dla następnej roli**
 Gotowe i gdzie: <linki do ramek, sekcje BRIEF.md, wiersze PLAN.md>
 Nie zmieniać bez decyzji: <np. układ nawigacji, kolejność kroków w przepływie P1>
+Ruch (UI → kod): <co się rusza, czas w ms, krzywa, zachowanie przy Reduce Motion; albo „brak ruchu”>
 Otwarte pytania: <lista albo „brak”>
 Niepotwierdzone założenia: <lista albo „brak”>
 ```
